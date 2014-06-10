@@ -1,5 +1,5 @@
-* [[Introduction|Home]]
-** [[Terminology|Home#terminology]]
-** [[Environment Assumptions|Home#environment-assumptions]]
-** [[Security Objectives|Home#security-objectives]]
-** [[Application Objectives|Home#application-objectives]]
+* "Introduction":/Netflix/msl/wiki
+** "Terminology":/Netflix/msl/wiki#terminology
+** "Environment Assumptions":/Netflix/msl/wiki#environment-assumptions
+** "Security Objectives":/Netflix/msl/wiki#security-objectives
+** "Application Objectives":/Netflix/msl/wiki#application-objectives
