@@ -1,0 +1,37 @@
+JSON Type Notation provides a lightweight way to specify the data type of a JSON object. Like JSON, it is easy for humans to read and write and easy for machines to parse and generate. JTON type values are specified in JSON, or more accurately in (a small subset of) Javascript. The JTON for a type mirrors the structure of the JSON values of that type. So a JTON object looks a lot like an _example_ of the type it specifies. People like examples.
+
+JTON does not attempt to encompass all possible JSON types. This is in the interest of simplicity. Nevertheless, JTON is powerful enough that it should not be overly constraining.
+
+In the following the term type _specifier_ refers to a *JTON* object and the term _value_ refers to a *JSON* value compliant to a type _specifier_.
+
+h1. Why JSON?
+
+JSON vs XML is a perennial debate. Aside from just following the crowd there is essentially one reason to choose JSON: simplicity. The "JSON specification":http://www.json.org is a single, simple, web page and pretty much completely defines the format. The simplicity of JSON is beautiful. Compare this to the many hundreds of pages of complex XML specifications (ok, that's not quite a fair comparison, but you get the point).
+
+The simplicity of JSON has practical implications for software tools. JSON software tools are themselves simple, providing a basic set of functionality which is common across languages and implementations. Compare to XML tools where the many possible levels of complexity means that every tool or library provides a slightly different level of functionality.
+
+A big advantage of XML, however, is the possibility to formally define data types using XML schemas. Formal data type definitions enable automatic validation of encoded data, reduce programming errors based on type mismatches (for example programmers making incorrect assumptions about the value range of numbers) and provide a precise way for engineers to communicate - for example when discussing new proposals. Automatic validation has security advantages and facilitates testing and earlier discovery of bugs. Data binding tools can be used to generate code from XML schemas providing programmers with an easy-to-use object interface to the XML data.
+
+JSON reduces the need for data binding (schema based code generation): JSON software tools de-serialize and serialize to/from easy-to-use object representations of the data directly. If those objects have been validated against the expected incoming data format, then they are about as robust and easy to use as custom-generated data binding classes.
+
+In an attempt to obtain the simplicity benefits of JSON together with the benefits of formal data type definitions we describe here a type notation for JSON. To meet the objective, this has to be as simple as JSON itself - simply re-writing XML schemas in JSON (for example see "JSON Schema":http://json-schema.org/) or adapting RELAX NG doesn't cut it (IMO).
+
+h1. JSON Type Notation (JTON)
+
+h2. Objects
+
+The type specifier for a JSON object is a JSON object, called a _type object_. Each member of the type object specifies a possible member of a value object, except that member names beginning with '#' are reserved for additional type information. The values of the members of the type object are the type specifiers for the members of the value object (read it twice). 
+
+The following special member names are defined:
+
+h2. Arrays
+
+h2. Basic Types
+
+h2. Any
+
+h2. Choice
+
+h2. Example
+
+h2. Constraints
