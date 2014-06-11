@@ -1,4 +1,4 @@
-h1. Introduction
+h2. Introduction
 
 Message Security Layer (MSL) is an extensible and flexible secure messaging protocol that can be used to transport data between two or more communicating entities. Data may also be associated with specific users, and treated as confidential or non-replayable if so desired.
 
@@ -12,7 +12,7 @@ No assumptions are made about the security properties, dependencies, or implemen
 
 MSL-based communication may consist of as little as one message between a sender and receiver, or a potentially infinite number of messages flowing between two entities. It is also possible to establish a long-term secure communication channel between two entities using a pair of request and response messages, after which application data may be sent full-duplex over that channel without requiring further authentication.
 
-h2(#Terminology). Terminology
+h3(#Terminology). Terminology
 
 |_. Term |_. Description |
 | Client | A single entity that issues requests against services. |
@@ -35,7 +35,7 @@ h2(#Terminology). Terminology
 | User Authentication Data | Data used to identify and authenticate the user associated with a message. |
 | User ID Token | A user token containing user identity (e.g. customer ID). |
 
-h2(#Environment). Environment Assumptions
+h3(#Environment). Environment Assumptions
 
 The design is informed by the following assumptions.
 
@@ -53,7 +53,7 @@ The design is informed by the following assumptions.
 * Clocks and time may be unreliable or incorrect.
 * The application may be untrusted or easily tampered with (e.g. JavaScript in a web browser).
 
-h2(#Security). Security Objectives
+h3(#Security). Security Objectives
 
 These are the primary security features that MSL provides.
 * Entity authentication.
@@ -69,7 +69,7 @@ The following additional features are also provided.
 
 MSL does not provide authorization features. All authorization logic must be performed at the application layer.
 
-h2(#Application). Application Objectives
+h3(#Application). Application Objectives
 
 These are the high level application features that MSL should provide.
 
