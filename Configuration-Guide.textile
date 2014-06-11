@@ -3,9 +3,11 @@ On its own, the [[Message Security Layer (MSL) Protocol|Home]] does not dictate 
 There may be platform or application limitations that prevent an application from being able to meet all of the objectives all of the time. Any known issues are documented below.
 
 An application must configure its MSL stack to support the following operations:
-* Local and remote entity authentication.
-* User authentication.
-* Key exchange.
-* Token issuance (if applicable) and protection.
+* Local and remote [[entity authentication|Entity Authentication (Configuration)]].
+* [[User authentication|User Authentication (Configuration)]].
+* [[Key exchange|Key Exchange (Configuration)]].
+* [[Token issuance (if applicable) and protection|Token Issuance & Protection]].
 
 JSON objects are defined using [[JSON Type Notation]].
+
+This guide includes some common [[client and server configurations|Configurations]].
