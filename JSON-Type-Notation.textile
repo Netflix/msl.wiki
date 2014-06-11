@@ -4,7 +4,7 @@ JTON does not attempt to encompass all possible JSON types. This is in the inter
 
 In the following the term type _specifier_ refers to a *JTON* object and the term _value_ refers to a *JSON* value compliant to a type _specifier_.
 
-h1. Why JSON?
+h2. Why JSON?
 
 JSON vs XML is a perennial debate. Aside from just following the crowd there is essentially one reason to choose JSON: simplicity. The "JSON specification":http://www.json.org is a single, simple, web page and pretty much completely defines the format. The simplicity of JSON is beautiful. Compare this to the many hundreds of pages of complex XML specifications (ok, that's not quite a fair comparison, but you get the point).
 
@@ -16,22 +16,118 @@ JSON reduces the need for data binding (schema based code generation): JSON soft
 
 In an attempt to obtain the simplicity benefits of JSON together with the benefits of formal data type definitions we describe here a type notation for JSON. To meet the objective, this has to be as simple as JSON itself - simply re-writing XML schemas in JSON (for example see "JSON Schema":http://json-schema.org/) or adapting RELAX NG doesn't cut it (IMO).
 
-h1. JSON Type Notation (JTON)
+h2. JSON Type Notation (JTON)
 
-h2. Objects
+h3. Objects
 
 The type specifier for a JSON object is a JSON object, called a _type object_. Each member of the type object specifies a possible member of a value object, except that member names beginning with '#' are reserved for additional type information. The values of the members of the type object are the type specifiers for the members of the value object (read it twice). 
 
 The following special member names are defined:
 
-h2. Arrays
+|_. Member Name |_. Value |
+| @#mandatory@ | A list of object members whose presence is mandatory. |
+| @#defaults@ | An object specifying default values for some or all of the members. |
+| @#extensible@ | A boolean indicating whether the type is extensible. When validating an extensible object type, unrecognized members are allowed and ignored. The default is TRUE. |
+| @#all@ | A type specifier which all members of the object without explicit type specifiers must be compliant to. |
+| @#conditions@ | A list of conditions to which the members of the object must be compliant. The syntax for a condition is:<p><pre><code>condition
+    member-name
+    'member-name'
+    condition and condition
+    condition or condition
+    condition xor condition
+    not condition
+    ( condition )</code></pre>The member-name and ' member-name ' conditions are true if the member referred to is present. The other choices have their obvious meaning. Operators have the following precedance: not > and > ( or, xor ). Operators of equal precedence are left associative. Brackets "(", ")" may be used to control evaluation order.</p> |
 
-h2. Basic Types
+h3. Arrays
 
-h2. Any
+The type specifier for a variable-length JSON array is a JSON array with one element. The single element gives the type specifier for array elements.
 
-h2. Choice
+A JSON array with a fixed number of elements greater than 1 (i.e. a tuple) can be specified as JSON array with that number of elements, each giving the type specified for the corresponding element in the value array.
+
+h3. Basic Types
+
+The type specifier for a basic type is a string beginning with one of the following values:
+* *number*
+* *integer*
+* *string*
+* *hex*
+* *base64*
+* *boolean*
+* *enum*
+
+The *number* and *integer* specifiers can optionally be postfixed with a range qualifier:
+
+<pre><code>range-qualifier
+    ( number-or-dash, number-or-dash ) 
+
+number-or-dash
+    -
+    number</code></pre>
+
+The _numbers_ specify the minimum and maximum values, where '-' means unbounded.
+
+Additional symbols *int16*, *int32*, *int64*, *uint16*, *uint32*, *uint64* and *double* are defined as shorthand for *integer* or *number* with the corresponding range (and accuracy) restrictions (as per their usual meanings from C++).
+
+The *string*, *base64* and *hex* specifiers can optionally be postfixed with a length qualifier:
+
+<pre><code>length-qualifier
+    ( number )
+    ( number, number-or-dash )</code></pre>
+
+The first form specifies a fixed length, the second form the minimum and maximum length. The length for *string* is the number of Unicode characters, for *hex* the number of hex characters and for *base64* the number of *encoded bytes*. hex values are not case-sensitive.
+
+The *enum* specifier must be postfixed with an enum value list: 
+
+<pre><code>enum-value-list
+    ( enum-values )
+
+enum-values
+    enum-value
+    enum-value | enum-values
+
+enum-value
+    enum-char
+    enum-char enum-value
+
+enum-char
+    any char except | or )</code></pre>
+
+The (tbd) *date* specifier indicates that a value has the format of an "ISO8601":http://en.wikipedia.org/wiki/ISO_8601 date or combined date and time string.
+The (tbd) *url* specifier indicates that the value must be a URL (although this is not saying much).
+
+h3. Any
+
+The type specifier *any* matches any type. 
+
+h3. Choice
+
+A type specifier which is an object with a single member, *'#choice'*, specifies a choice type. The value of the #choice member must be an array containing a list of alternative type specifiers. A value is valid according to this type specifier if it is valid according to any one of the type specifiers in the array.
 
 h2. Example
 
+<pre><code>score = { "testid" : "string", "result" : "integer(0,100)" }
+ 
+student =
+{   "#mandatory" : [ "name", "gender", "dob" ],
+    "#extensible" : true,
+    "name"  : "string",
+    "gender": "enum(male|female)",
+    "height"  : "integer(0,-)",
+    "dob"  : "date",
+    "password": "hex(16)",
+    "homepage": "url",
+    "id"  : { "#choice" : [ "uint32", "hex(8)" ] },
+    "sat"  : "double",
+    "testscores": [ score ]
+}</code></pre>
+
 h2. Constraints
+
+JTON places the following constraints on the JSON types it can specify:
+* All elements of an array must have the same type, or the array must be fixed length (and, in practice, small i.e. a tuple).
+* Enumeration tokens may not include the characters ')' or '|'.
+* Object member names may not start with '#'.
+
+These constraints are either trivial or just exclude things which should probably be avoided anyway as they could lead to confusion.
+
+JTON is unable to express complex constraints, such as presence of one member being conditional on the presence of value of another. These things need to be validated by the user.
