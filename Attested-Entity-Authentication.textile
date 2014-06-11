@@ -1,0 +1,7 @@
+bq. This entity authentication scheme has not been fully designed or implemented yet.
+
+The attested entity authentication scheme provides encryption and authentication. An attestation service mutually trusted by both sending and receiving entities generates an ephemeral AES-128-CBC key Kee and HMAC-SHA256 key Keh. A wrapping key Kw and an authentication key Ka is only known by the attestation service and receiving entity.
+
+Kee and Keh are delivered to the sending entity to encrypt and authenticate the message. The attestation service wraps Kee and Keh using Kw, and combines the result with the sending entity identity to construct the entity data ED. The attestation service then computes the authentication data AD over ED using Ka. The resulting pair of ED and AD are delivered to the sending entity for use as the message's entity authentication data.
+
+The receiving entity is able to authenticate the message's entity authentication data and unwrap the ephemeral keys to decrypt and authenticate the message. Success authenticates the message as originating from the sending entity based on the receiving entity's trust of the attestation service.
