@@ -1,4 +1,4 @@
-On its own, the [[Message Security Layer (MSL) protocol|Home]] does not dictate any specific cryptographic algorithms or schemes to ensure the security and protocol objectives are met. An application must specify the mechanisms by which MSL can meet these objectives. In some cases an application may have to employ custom mechanisms due to platform limitations or to take advantage of unique platform features.
+On its own, the [[Message Security Layer (MSL) Protocol|Home]] does not dictate any specific cryptographic algorithms or schemes to ensure the security and protocol objectives are met. An application must specify the mechanisms by which MSL can meet these objectives. In some cases an application may have to employ custom mechanisms due to platform limitations or to take advantage of unique platform features.
 
 There may be platform or application limitations that prevent an application from being able to meet all of the objectives all of the time. Any known issues are documented below.
 
