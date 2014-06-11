@@ -1,0 +1,43 @@
+An application must decide what its security requirements and desired security properties are for messages it sends and receives. Security is managed at the network level which then applies to all messages and at the message level which only applies to the specific message being sent or received.
+
+Although different authentication schemes, key exchange schemes, and message properties may be used, an application should not compromise its security requirements and desired security properties when it receives error responses.
+
+h2. MSL Network-Specific Security
+
+For each MSL network an entity participates in, the application must specify:
+* The entity authentication scheme it will use to authenticate itself to other participating entities.
+* Which entity authentication, user authentication and key exchange schemes it will accept.
+
+The schemes used and accepted by a single entity may differ between MSL networks or applications based on what is available or the desired security properties. The accepted schemes and accepted combinations of schemes for specific entity types allows an entity to specify the required security properties for communication with other entities.
+
+h3. Entity Authentication
+
+Different entity authentication schemes will provide varying levels of trust in an entity's identity. Different entity types may also have different security properties.
+
+When receiving a message the application may wish to restrict certain entity authentication schemes to certain entity types to ensure the desired level of trust is maintained. For example, an entity with a high-level of access rights should not be allowed to use a weak form of entity authentication that is easily spoofed.
+
+h3. User Authentication
+
+Different user authentication schemes will provide varying levels of trust in a user's identity and may be directly related to the message's sending entity.
+
+When receiving a message the application may wish to restrict certain user authentication schemes to certain entity types, or specific user authentication data to specific entity identities. For example, a single-sign-on user authentication scheme may only be permitted for use with entities authorized for integration with the single-sign-on service. And the single-sign-on user authentication data may be associated with a specific entity identity.
+
+h3. Key Exchange
+
+Different key exchange schemes will provide varying levels of trust and different security properties. Some schemes may provide perfect forward secrecy while others may ensure that session keys cannot be stolen even if the application has been compromised due to a hardware-based root of trust.
+
+When performing key exchange the application may wish to restrict certain key exchange schemes to certain entity types, or specific key exchange data to specific entity or user identities. For example, a key exchange mechanism that relies upon data that should only be available to a specific entity or user should only be permitted for use with that specific entity or user.
+
+h2. Message-Specific Security
+
+For each message sent the application must specify:
+* If the application data requires encryption.
+* If the application data requires integrity protection.
+* If the message should be non-replayable.
+* If service tokens are expected to be included in the response.
+
+These message properties will influence the message sending process as described under [[Sending]].
+
+In addition, if the message is associated with a user and there is no user ID token the application must also choose the user authentication scheme it will use to authenticate the user to the remote entity.
+
+An application may check if a received message meets the required security properties for the transferred application data. If the message does not meet the requirements it may make sense to send an application-level error response, to drop the message, or to accept the message but with a reduced level of trust.
