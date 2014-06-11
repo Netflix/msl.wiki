@@ -1,0 +1,49 @@
+When using master token authentication session keys are used to encrypt and authenticate messages. These session keys are established by performing key exchange between two entities. The master token entity will use the session keys once key exchange is complete. In addition, trusted services network servers will also use the session keys for message encryption and authentication. Since the session keys are stored in the master token, any entity capable of decrypting the master token has access to the session keys.
+ 
+The key types, algorithms and modes used by the session keys, and number of session keys may differ between key exchange schemes.
+ 
+The following lists some examples of session key exchange schemes and their mechanism for the secure exchange of keys. A more detailed description of key exchange schemes is documented in the [[Configuration Guide]].
+
+|_. Scheme |_. Exchange Mechanism |
+| Asymmetric Wrapped | Key response containing new session keys encrypted with the requesting entity's public key. |
+| Diffie-Hellman | Exchange of Diffie-Hellman public keys with pre-determined parameters. |
+
+h4. Key Request Data
+
+<pre><code>keyrequestdata = {
+  "#mandatory" : [ "scheme", "keydata" ],
+  "scheme" : "string",
+  "keydata" : object
+}</code></pre>
+
+|_. Field |_. Description |
+| keydata | scheme-specific key data |
+| scheme | key exchange scheme |
+
+h5. Key Data
+
+The request key data must contain enough data for the receiving entity to successfully perform the key exchange and generate new session encryption and HMAC keys.
+
+Some key exchange schemes may require the inclusion of data that can be used to re-authenticate the entity. This would allow for the periodic confirmation that the entity is still in possession of the entity authentication credentials and that the credentials have not been revoked. The minimum frequency of such confirmation is equal to the master token expiration, should be chosen to achieve a balance between confidence of an entity's identity and the cost of performing key exchange, and should be enforced by the entity that receives the message.
+ 
+h4. Key Response Data
+
+<pre><code>keyresponsedata = {
+  "#mandatory" : [ "mastertoken", "scheme", "keydata" ],
+  "mastertoken" : mastertoken,
+  "scheme" : "string",
+  "keydata" : object
+}</code></pre>
+
+|_. Field |_. Description |
+| keydata | scheme-specific key data |
+| mastertoken | master token ([[mastertoken|Entity Authentication#master-token]]) |
+| scheme | key exchange scheme |
+
+h5. Master Token
+
+The new master token issued by the sender of the key response data.
+
+h5. Key Data
+
+The response key data must contain enough data for the master token entity to successfully complete the key exchange and determine the new session encryption and HMAC keys associated with the new master token.
