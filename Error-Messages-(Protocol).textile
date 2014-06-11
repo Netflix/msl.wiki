@@ -41,13 +41,13 @@ Each error code must be handled as follows. Note that when requesting data from 
 | 6 | Entity Data Re-authenticate |<p>
 1. Request new entity authentication data from the application.
 2. If new entity authentication data is unavailable then return the error message to the application.
-3. Else continue as indicated under 3 Entity Re-authenticate.
+3. Else continue as indicated under _3 Entity Re-authenticate_.
 !https://github.com/Netflix/msl/raw/images/mslerror-6.png!
 </p>|
 | 7 | User Data Re-authenticate |<p>
 1. Request new user authentication data from the application.
 2. If new data is unavailable then return the error message to the application.
-3. Else continue as indicated under 4 User Re-authenticate.
+3. Else continue as indicated under _4 User Re-authenticate_.
 !https://github.com/Netflix/msl/raw/images/mslerror-7.png!
 </p>|
 | 8 | Expired |<p>
@@ -62,7 +62,7 @@ Each error code must be handled as follows. Note that when requesting data from 
 | 10 | SSO Token Rejected |<p>
 1. Request new user authentication data from the application.
 2. If new data is unavailable then return the error message to the application.
-3. Else continue as indicated under 4 User Re-authenticate.
+3. Else continue as indicated under _4 User Re-authenticate_.
 !https://github.com/Netflix/msl/raw/images/mslerror-10.png!
 </p>|
 
