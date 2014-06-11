@@ -29,7 +29,6 @@
 ** [[MSL Network-Specific Security|Application Security Requirements#msl-network-specific-security]]
 ** [[Message-Specific Security|Application Security Requirements#message-specific-security]]
 * [[Protocol Implementation]]
-** [[Implementation Considerations|Protocol Implementation#implementation-considerations]]
 ** [[MSL Handshake]]
 ** [[Regular Messages]]
 *** [[Sending|Regular Messages#sending]]
