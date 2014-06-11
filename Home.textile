@@ -73,35 +73,35 @@ h3(#Application). Application Objectives
 
 These are the high level application features that MSL should provide.
 
-* Allow any service to perform entity and user authentication.
+* *Allow any service to perform entity and user authentication.*
 _When certain authentication mechanisms are only supported by a subset of services, dependencies are created, operational overhead increases, and potential user experiences are inhibited._
 
-* Allow authorized services to share credential tokens.
+* *Allow authorized services to share credential tokens.*
 _Once authenticated against one service, entities and users will be authenticated against other authorized services which eliminates any costs of re-authentication._
 
-* Eliminate dependence on underlying protocol concepts.
+* *Eliminate dependence on underlying protocol concepts.*
 _Integrating a protocol into its transport protocol forces adoption of the transport protocol concepts and restrictions. Some examples based on HTTP include shared cookie state complicating simultaneous user transactions, HTTP headers being blocked by intermediary software, and HTTP status codes being repurposed as error codes._
 
-* Eliminate the increased network overhead associated with SSL handshakes.
+* *Eliminate the increased network overhead associated with SSL handshakes.*
 _Establishing an SSL connection requires at least one additional network round trip which is costly. CRL and OCSP revocation checks can further increase network overhead._
 
-* Minimize local state requirements.
+* *Minimize local state requirements.*
 _A minimal amount of local state requirements, particularly by servers, allows simultaneous communication with many clients without data storage or synchronization overhead._
 
-* Decouple entity and user authentication and credentials.
+* *Decouple entity and user authentication and credentials.*
 _If entity and user authentication and credentials are not decoupled, entity authentication would have to occur more often than necessary to match user authentication. Additionally, authentication policies cannot be independently deployed._
 
-* Provide an application-agnostic transport protocol.
+* *Provide an application-agnostic transport protocol.*
 _MSL shall act as a transport protocol and will not preclude the use of any form of application protocol._
 
-* Provide high performance operation.
+* *Provide high performance operation.*
 _MSL shall strive to minimize network overhead and support parallel communication between multiple entities._
 
-* Provide built-in compression.
+* *Provide built-in compression.*
 _MSL shall support application-requested compression of application data to facilitate faster message delivery and decrease bandwidth usage._
 
-* Support bulk messaging.
+* *Support bulk messaging.*
 _MSL shall support a streaming data model allowing processing and validation to occur as data is received._
 
-* Forwards compatibility.
+* *Forwards compatibility.*
 _MSL shall strive to be forwards-compatible whenever possible, by using a type encoding that permits easy addition and removal of data._
