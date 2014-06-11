@@ -18,3 +18,10 @@ The specification is informed by the following potential communication channel c
 * Multiple messages may be sent or received serially over a single connection.
 * Message data may be transmitted progressively.
 * The channel may be full duplex.
+
+h2. Message Types
+
+There are three types of messages that the MSL stack must support.
+* [[MSL Handshake]]
+* [[Regular Messages]]
+* [[Error Messages|Error Messages (Protocol)]]
