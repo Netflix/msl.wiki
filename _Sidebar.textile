@@ -51,6 +51,7 @@
 *** [[Email/Password Hash|Email/Password Hash User Authentication]]
 *** [[HTTP Cookies|HTTP Cookies User Authentication]]
 *** [[Single-Sign-On Tokens|Single-Sign-On Tokens User Authentication]]
+*** [[MDX|MDX User Authentication]]
 ** [[Key Exchange|Key Exchange (Configuration)]]
 *** [[Asymmetric Wrapped|Asymmetric Wrapped Key Exchange]]
 *** [[JSON Web Encryption Key Ladder|JSON Web Encryption Key Ladder Key Exchange]]
