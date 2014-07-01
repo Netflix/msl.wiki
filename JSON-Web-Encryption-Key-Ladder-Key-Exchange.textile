@@ -1,0 +1,83 @@
+The JSON Web Encryption (JWE) key ladder uses the Web Crypto API unwrap function for key exchange. The keying material is specified within a JSON Web Key (JWK) that specifies algorithm, usage, and extractable attributes. The JWK is then wrapped into a JWE structure. This combination will be referred to as JWE+JWK. All keys are marked non-extractable.
+
+When coupled with the pre-shared keys Kpw or model group keys Kdw wrapping key, this scheme guarantees that key exchange is being performed for the requesting entity but does not provide perfect forward secrecy.
+
+Unlike other key exchange schemes, the key ladder returns three keys: an AES-128-KeyWrap wrapping key Kwrap, an AES-128-CBC session encryption key Kenc, and an HMAC-SHA256 session HMAC key Khmac. Kwrap will be wrapped using AESWrap with Kpw, Kdw, or a previously issued Kwrap. The session keys Kenc and Khmac will be wrapped using AESWrap with Kwrap.
+ 
+An intermediate wrapping key Kwrap is used to limit the use of a single wrapping key for all unwrap operations in much the same way as the session keys are time-limited to restrict their usage. Use of a previously issued Kwrap instead of Kpw or Kdw is likely to be more efficient as the Kpw and Kdw keys require a higher level of security due to their permanent nature.
+
+The master token entity is expected to persist the wrapping key and wrap data for use in the next key exchange.
+
+This scheme is identified by the string @JWE_LADDER@.
+ 
+*N.B. This scheme does not provide perfect forward secrecy and should only be used when it is necessary to satisfy other security requirements.*
+
+h3. Key Request Data
+
+<pre><code>keydata = {
+  "#mandatory" : [ "mechanism" ],
+  "mechanism" : "enum(PSK|MGK|WRAP)",
+  "wrapdata" : "base64",
+}</code></pre>
+
+|_. Field |_. Description |
+| mechanism | mechanism for wrapping and unwrapping the new wrapping key |
+| wrapdata | Base64-encoded wrapped previous Kwrap |
+
+h4. Mechanism
+
+The PSK and MGK mechanisms indicate the wrapping key returned in the response should be wrapped with Kpw or Kdw. The WRAP mechanism indicates the wrapping key returned in the response should be wrapped with a previous Kwrap, which will be provided to the responding entity by including the wrap data.
+
+h4. Wrap Data
+
+When using the WRAP mechanism, the wrap data will be included and is a previously issued key Kwrap wrapped using AESWrap with an AES-128-KeyWrap key Kissuer only known by responding entity (or entities in a trusted services network). The responding entity is capable of unwrapping the wrap data to retrieve the previously issued key Kwrap and therefore does not need to remember all Kwrap keys it has issued.
+
+Since Kissuer allows access to all generated session keys, it should be sufficiently protected and periodically rotated. Kissuer must not be available to the requesting entity.
+
+See the response wrap data definition below.
+
+h3. Key Response Data
+
+<pre><code>keydata = {
+  "#mandatory" : [ "wrapkey", "wrapdata", "encryptionkey", "hmackey" ],
+  "wrapkey" : "base64",
+  "wrapdata" : "base64",
+  "encryptionkey" : "base64",
+  "hmackey" : "base64",
+}</code></pre>
+
+|_. Field |_. Description |
+| encryptionkey | Base64-encoded JWE+JWK wrapped new Kenc |
+| hmackey | Base64-encoded JWE+JWK wrapped new Khmac |
+| wrapdata | Base64-encoded Kissuer-wrapped new Kwrap |
+| wrapkey | Base64-encoded JWE+JWK wrapped new Kwrap |
+
+h4. Wrap Key & Wrap Data
+
+The new wrapping key Kwrap is wrapped using AESWrap using the wrapping key identified in the request: Kpw for PSK, Kdw for MGK, or a previously issued Kwrap for WRAP. The wrap data contains the new wrapping key Kwrap wrapped using AESWrap with Kissuer only known by the responding entity (or entities in a trusted services network).
+
+bq. *Wrap Key & Wrap Data Pseudocode*
+<pre><code>switch (request.mechanism) {
+  case PSK:  Kprev = Kpw; break;
+  case MGK:  Kprev = Kdw; break;
+  case WRAP: Kprev = unwrap(Kissuer, request.wrapData); break;
+}
+Kwrap = generateRandomKey(128);
+response.wrapKey = wrap(Kprev, Kwrap);
+response.wrapData = wrap(Kissuer, Kwrap);</code></pre>
+
+h4. Encryption & HMAC Keys
+
+The encryption and HMAC keys are wrapped using AESWrap with the new wrapping key Kwrap.
+
+bq. *Encryption & HMAC Key Pseudocode*
+<pre><code>encryptionKey = generateRandomKey(128);
+hmacKey = generateRandomKey(256);
+response.encryptionKey = wrap(Kwrap, encryptionKey);
+response.hmacKey = wrap(Kwrap, hmacKey);</code></pre>
+
+h3. Example Key Exchange
+
+The following sequence diagram illustrates a sequence of key exchanges. Only the key request data and key response data is documented.
+
+!https://github.com/Netflix/msl/raw/images/jweladderexchange.png!
