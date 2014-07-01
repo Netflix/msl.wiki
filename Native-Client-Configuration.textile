@@ -4,7 +4,7 @@ The MSL stack is assumed to be preinstalled or installed as an application and t
 
 The keys must be protected against exposure or unauthorized use in all cases.
 
-!https://github.com/Netflix/msl/raw/images/native.png!
+!https://github.com/Netflix/msl/raw/master/images/native.png!
 
 h3. Entity Authentication
 
