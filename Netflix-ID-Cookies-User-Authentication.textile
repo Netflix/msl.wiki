@@ -1,4 +1,4 @@
-HTTP cookies are used when the user has previously logged in to a web site. Possession of the cookies serves as proof of user identity, in the same manner as they do when communicating with the web site.
+Netflix ID HTTP cookies are used when the user has previously logged in to a web site. Possession of the cookies serves as proof of user identity, in the same manner as they do when communicating with the web site.
 
 This scheme is identified by the string @NETFLIXID@.
 
