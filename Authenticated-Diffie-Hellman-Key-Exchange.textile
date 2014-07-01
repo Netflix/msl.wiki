@@ -125,4 +125,4 @@ h3. Example Key Exchange
 
 The following sequence diagram illustrates a sequence of key exchanges. Only the key request data and key response data is documented.
 
-!https://github.com/Netflix/msl/raw/master/images/authenticateddhexchange.png!
+!https://github.com/Netflix/msl/raw/gh-pages/images/authenticateddhexchange.png!
