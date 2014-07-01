@@ -2,7 +2,7 @@ This configuration applies to native client applications that include custom cod
 
 The MSL stack is assumed to be preinstalled or installed as an application and to contain data that can be used to authenticate remote entities. It may be possible for the MSL stack to be modified by the client user or an unauthorized third party via an exploit.
 
-!https://github.com/Netflix/msl/raw/master/images/widevine.png!
+!https://github.com/Netflix/msl/raw/gh-pages/images/widevine.png!
 
 h3. Entity Authentication
 
