@@ -1,0 +1,13 @@
+This configuration applies to trusted services servers that include custom code and data to support its MSL configuration. The platform and execution environment are implicitly trusted by the client and server applications.
+
+h3. Entity Authentication
+
+The RSA entity authentication scheme will be used.
+
+h3. User Authentication
+
+Trusted services servers will never attempt user authentication against the client.
+
+h3. Key Exchange
+
+Trusted services servers will never request a key exchange from the client.
