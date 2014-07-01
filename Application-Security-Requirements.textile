@@ -36,7 +36,7 @@ For each message sent the application must specify:
 * If the message should be non-replayable.
 * If service tokens are expected to be included in the response.
 
-These message properties will influence the message sending process as described under [[Sending]].
+These message properties will influence the message sending process as described under [[Sending|Regular Messages#sending]].
 
 In addition, if the message is associated with a user and there is no user ID token the application must also choose the user authentication scheme it will use to authenticate the user to the remote entity.
 
