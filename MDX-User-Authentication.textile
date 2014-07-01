@@ -47,7 +47,7 @@ h4. MDX Authentication Data
 
 The MDX authentication data is constructed by the controller and sent to the target to authorize the target to assume the controller's user identity. See below for details regarding the MDX authentication data.
 
-!https://github.com/Netflix/msl/raw/images/mdx.png!
+!https://github.com/Netflix/msl/raw/gh-pages/images/mdx.png!
 
 h4. Signature
 
