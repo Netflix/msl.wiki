@@ -4,7 +4,7 @@ Due to browser security policies, it is not possible to make use of HTTP traffic
 
 In addition to preventing the exposure or unauthorized use of keys by JavaScript, the keys must also be protected by the trusted implementation against exposure or unauthorized use.
 
-!https://github.com/Netflix/msl/raw/master/images/html5.png!
+!https://github.com/Netflix/msl/raw/gh-pages/images/html5.png!
 
 h3. Entity Authentication
 
