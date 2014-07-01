@@ -1,0 +1,57 @@
+Asymmetric wrapped key exchange uses a generated ephemeral asymmetric key pair for key exchange. It will typically be used when there is no other data or keys from which to base secure key exchange.
+
+This mechanism provides perfect forward secrecy but does not guarantee that session keys will only be available to the requesting entity if the requesting MSL stack has been modified to perform the operation on behalf of a third party.
+
+This scheme is identified by the string @ASYMMETRIC_WRAPPED@.
+
+h3. Key Request Data
+
+<pre><code>keydata = {
+  "#mandatory" : [ "keypairid", "mechanism", "publickey" ],
+  "keypairid" : "string",
+  "mechanism" : "string",
+  "publickey" : "base64"
+}</code></pre>
+
+|_. Field |_. Description |
+| keypairid | key pair ID |
+| mechanism | asymmetric key type |
+| publickey | Base64-encoded public key |
+
+h4. Key Pair ID
+
+The key pair ID is included as a sanity check.
+
+h4. Mechanism & Public Key
+
+The following mechanisms are associated public key formats are currently supported.
+
+|_. Field |_. Public Key Format |_. Description |
+| JWEJS_RSA | SPKI | RSA-OAEP JSON Web Encryption JSON Serialization |
+| JWE_RSA | SPKI | RSA-OAEP JSON Web Encryption Compact Serialization |
+| JWK_RSA | SPKI | RSA-OAEP JSON Web Key |
+| JWK_RSAES | SPKI | RSA PKCS#1 JSON Web Key |
+
+h3. Key Response Data
+
+<pre><code>keydata = {
+  "#mandatory" : [ "keypairid", "encryptionkey", "hmackey" ],
+  "keypairid" : "string",
+  "encryptionkey" : "base64",
+  "hmackey" : "base64"
+}</code></pre>
+
+|_. Field |_. Description |
+| encryptionkey | Base64-encoded wrapped encryption key |
+| hmackey | Base64-encoded wrapped HMAC key |
+| keypairid | key pair ID |
+
+h3. Mechanisms
+
+h4. RSA-OAEP JSON Web Encryption (Compact and JSON Serialization)
+
+The responding MSL stack will generate random encryption and HMAC keys. The keys will be encapsulated within JSON Web Keys with the appropriate algorithm and usage values and extractable set to false. JSON Web Encryption will be used to encrypt the JWKs using a randomly generated AES-128-GCM content encryption key (CEK), and the CEK will be encrypted using the RSA/ECB/OAEPPadding algorithm with the RSA-OAEP public key.
+ 
+h4. RSA-OAEP & RSA PKCS#1 JSON Web Key
+ 
+The responding MSL stack will generate random encryption and HMAC keys. The keys will be encapsulated within JSON Web Keys with the appropriate algorithm and usage values and extractable set to false. The JWK will be encrypted using the RSA/ECB/OAEPPadding or RSA/ECB/PKCS1Padding algorithm with the RSA public key.
