@@ -1,0 +1,19 @@
+This configuration applies to browser-based clients on platforms that support HTML5, the Web Cryptography API, and the WebCrypto Key Discovery API. Examples include CE set-top boxes that include WebKit- or Chromium-based browsers.
+
+Due to browser security policies, it is not possible to make use of HTTP traffic on a web page delivered over HTTPS. As a result the initial web page containing the JavaScript MSL stack and the data used to authenticate remote entities is delivered over an untrusted HTTP channel. Therefore the MSL stack may be modified by the client user or a third party.
+
+In addition to preventing the exposure or unauthorized use of keys by JavaScript, the keys must also be protected by the trusted implementation against exposure or unauthorized use.
+
+!https://github.com/Netflix/msl/raw/images/html5.png!
+
+h3. Entity Authentication
+
+The pre-shared keys and model group keys entity authentication schemes will be supported. The keys will be made available to JavaScript via the WebCrypto Key Discover API. The key ID values will be identical and uniquely identify the entity.
+
+h3. User Authentication
+
+All user authentication schemes will be supported. The exact scheme used will depend upon the desired Netflix subscriber sign-up and sign-in user experience.
+
+h3. Key Exchange
+
+The JSON Web Encryption key ladder key exchange scheme will be used. The initial key exchange will use the pre-shared keys or model group keys wrapping key. Each subsequent key exchange will use the previously returned wrapping key.
