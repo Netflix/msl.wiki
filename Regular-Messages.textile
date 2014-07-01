@@ -197,7 +197,7 @@ To accomplish this the sender includes entity authentication data, user authenti
 
 The response includes a user ID token and key response data containing a new master token.
 
-!https://github.com/Netflix/msl/raw/master/images/auth-n-renew.png!
+!https://github.com/Netflix/msl/raw/gh-pages/images/auth-n-renew.png!
 
 h4. Master Token Renewal
 
@@ -209,7 +209,7 @@ In a trusted services network the response is authenticated using the current ma
 
 In a peer-to-peer network the response includes key response data containing a new master token. The current master token and user ID token are included as peer tokens.
 
-!https://github.com/Netflix/msl/raw/master/images/mt-renew.png!
+!https://github.com/Netflix/msl/raw/gh-pages/images/mt-renew.png!
 
 h4. User ID Token Renewal
 
@@ -221,7 +221,7 @@ In a trusted services network the response includes a new user ID token.
 
 In a peer-to-peer network the response includes a new user ID token as a peer token.
 
-!https://github.com/Netflix/msl/raw/master/images/uit-renew.png! 
+!https://github.com/Netflix/msl/raw/gh-pages/images/uit-renew.png! 
 
 h4. User Verification
 
@@ -231,7 +231,7 @@ To accomplish this the sender includes its user ID token plus user authenticatio
 
 If the user authentication data matches the user identified by the user ID token, the user verification succeeds. Otherwise an error response is returned.
 
-!https://github.com/Netflix/msl/raw/master/images/verifyuser.png!
+!https://github.com/Netflix/msl/raw/gh-pages/images/verifyuser.png!
 
 h4. User Assignment
 
@@ -241,7 +241,7 @@ In a trusted services network the response includes a new user ID token identify
 
 In a peer-to-peer network the response includes a new user ID token identifying the assigned user as a peer token.
 
-!https://github.com/Netflix/msl/raw/master/images/assignuser.png!
+!https://github.com/Netflix/msl/raw/gh-pages/images/assignuser.png!
 
 h4. Non-Replayable
 
@@ -251,4 +251,4 @@ To accomplish this the sender includes its current master token and the next non
 
 If the non-replayable ID is accepted the operation succeeds. Otherwise an error response is returned.
 
-!https://github.com/Netflix/msl/raw/master/images/nonreplayable.png!
+!https://github.com/Netflix/msl/raw/gh-pages/images/nonreplayable.png!
