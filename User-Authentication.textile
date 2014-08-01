@@ -10,7 +10,7 @@ It is generally desirable to migrate from user authentication to master token au
 * Authentication of user credentials is generally more computationally expensive.
 * Limiting the time during which user credentials are known reduces the chance of accidental leakage.
 
-User authentication must occur after entity authentication, although possibly within the same MSL transaction. User authentication only applies to messages that are associated with a user; messages may be associated with an entity but not with a user.
+User authentication must occur after entity authentication, although possibly within the same MSL transaction. User authentication only applies to messages that are associated with a user; messages may be associated with an entity without also being associated with a user.
  
 Since users must interact with the sending application to provide the initial user credentials, associating messages with specific users is entirely dictated by the sending application. This should be taken into consideration by the receiving application: a modified or erroneous sending application may have associated a message with an incorrect user, with a user when the message should not be associated with a user, or without a user when the message should be associated with a user.
 
