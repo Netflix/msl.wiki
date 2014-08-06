@@ -29,7 +29,7 @@ h3(#Terminology). Terminology
 | MSL Stack | A specific implementation of the MSL protocol. |
 | Remote Entity | The entity at the other end of a MSL transaction. |
 | Service | One or more entities running the same application that responds to client requests. |
-| Service Token | An application token containing arbitrary data. |
+| Service Token | An application-defined token containing arbitrary application data. |
 | Session Keys | A pair of encryption and authentication keys. |
 | User | An end-user of an application built on top of MSL |
 | User Authentication Data | Data used to identify and authenticate the user associated with a message. |
