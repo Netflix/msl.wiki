@@ -41,3 +41,5 @@ These message properties will influence the message sending process as described
 In addition, if the message is associated with a user and there is no user ID token the application must also choose the user authentication scheme it will use to authenticate the user to the remote entity.
 
 An application may check if a received message meets the required security properties for the transferred application data. If the message does not meet the requirements it may make sense to send an application-level error response, to drop the message, or to accept the message but with a reduced level of trust.
+
+Logical blocks of application data should not be split across multiple message payload chunks. This prevents applications from accidentally accepting incomplete blocks of application data if a payload chunk is lost or tampered with.
