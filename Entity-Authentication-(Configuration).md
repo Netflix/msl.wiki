@@ -6,5 +6,5 @@ The following entity authentication schemes are documented:
 * [[Pre-shared Keys or Model Group Keys|Pre-shared Keys or Model Group Keys Entity Authentication]]
 * [[RSA|RSA Entity Authentication]]
 * [[NP-Ticket|NP-Ticket Entity Authentication]]
-* [[Trusted Proxy|Trusted Proxy Authentication]]
+* [[Trusted Proxy|Trusted Proxy Entity Authentication]]
 * [[Attested|Attested Entity Authentication]]
