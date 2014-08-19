@@ -12,8 +12,10 @@ The pre-shared keys, model group keys, or NP-Ticket entity authentication scheme
 
 h3. User Authentication
 
-All user authentication schemes will be supported. The exact scheme used will depend upon the desired Netflix subscriber sign-up and sign-in user experience.
+All user authentication schemes will be supported. The exact scheme used will depend upon the desired sign-up and sign-in user experience.
 
 h3. Key Exchange
 
-The JSON Web Encryption key ladder key exchange scheme will be used. The initial key exchange will use the pre-shared keys or model group keys wrapping key. Each subsequent key exchange will use the previously returned wrapping key.
+The JSON Web Encryption key ladder key exchange scheme will be used with the pre-shared keys and model group keys entity authentication schemes. The initial key exchange will use the pre-shared keys or model group keys wrapping key. Each subsequent key exchange will use the previously returned wrapping key.
+
+The Asymmetric Wrapped or Diffie-Hellman key exchange schemes will be used with the NP-Ticket entity authentication scheme.
