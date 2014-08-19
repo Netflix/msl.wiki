@@ -1,0 +1,19 @@
+This configuration applies to client applications acting as a trusted proxy for other entities. The trusted proxy includes custom code and data to support its MSL configuration. The platform and execution environment are implicitly trusted by the client and server applications.
+
+!https://github.com/Netflix/msl/raw/gh-pages/images/proxy.png!
+
+h3. Entity Authentication
+
+The trusted proxy entity authentication scheme will be used.
+
+The proxy entity authentication scheme will be one of pre-shared keys, model group keys, or RSA.
+
+h3. User Authentication
+
+All user authentication schemes will be supported. The exact scheme used will depend upon the desired sign-up and sign-in user experience.
+
+h3. Key Exchange
+
+The JSON Web Encryption key ladder or JSON Web Key key ladder key exchange schemes will be used with the pre-shared keys and model group keys entity authentication schemes. The initial key exchange will use the pre-shared keys or model group keys wrapping key. Each subsequent key exchange will use the previously returned wrapping key.
+
+The asymmetric wrapped or Diffie-Hellman key exchange schemes will be used with the RSA entity authentication scheme.
