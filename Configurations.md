@@ -4,6 +4,7 @@ The following client configurations are documented:
 * [[Silverlight Client|Silverlight Client Configuration]]
 * [[Widevine Client|Widevine Client Configuration]]
 * [[Native Client|Native Client Configuration]]
+* [[Trusted Proxy Client|Trusted Proxy Client Configuration]]
 
 The following server configurations are documented:
 * [[Trusted Services Server|Trusted Services Server Configuration]]
