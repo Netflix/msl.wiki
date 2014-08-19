@@ -1,0 +1,29 @@
+The trusted proxy entity authentication scheme provides a means by which a trusted intermediary can communicate on behalf of a third entity. For all intents and purposes the authenticated entity identity is the third entity's identity. However authentication is performed against the proxy. Therefore, trust in the third party's entity identity is only as strong as trust in the proxy. It is strongly recommended that the proxy authenticate the third entity.
+
+The proxy may use any other entity authentication scheme, however it is important to restrict the trusted proxy authentication scheme to specific proxy entity identities that are trusted and to specific proxy entity authentication schemes to prevent abuse.
+
+Encryption and authentication is provided if the proxy's entity authentication scheme provides encryption and authentication.
+
+This scheme is identified by the string @TRUSTED_PROXY@.
+
+h3. Authentication Data Representation
+
+<pre><code>authdata = {
+  "#mandatory" : [ "identity", "proxyscheme", "proxyauthdata" ],
+  "identity" : "string",
+  "proxyscheme" : "string",
+  "proxyauthdata" : object
+}</code></pre>
+
+|_. Field |_. Description |
+| identity | third entity identity |
+| proxyscheme | proxy entity authentication scheme |
+| proxyauthdata | proxy entity authentication data |
+
+h3. Encryption
+
+The encryption mechanism is equal to the encryption provided by the proxy entity authentication scheme.
+
+h3. Authentication
+
+The authentication mechanism is equal to the authentication provided by the proxy entity authentication scheme.
