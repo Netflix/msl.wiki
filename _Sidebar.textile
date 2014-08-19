@@ -45,6 +45,7 @@
 *** [[Pre-shared Keys or Model Group Keys|Pre-shared Keys or Model Group Keys Entity Authentication]]
 *** [[RSA|RSA Entity Authentication]]
 *** [[NP-Ticket|NP-Ticket Entity Authentication]]
+*** [[Trusted Proxy|Trusted Proxy Entity Authentication]]
 *** [[Attested|Attested Entity Authentication]]
 ** [[User Authentication|User Authentication (Configuration)]]
 *** [[Email/Password|Email/Password User Authentication]]
@@ -66,4 +67,5 @@
 *** [[Silverlight Client|Silverlight Client Configuration]]
 *** [[Widevine Client|Widevine Client Configuration]]
 *** [[Native Client|Native Client Configuration]]
+*** [[Trusted Proxy Client|Trusted Proxy Client Configuration]]
 *** [[Trusted Services Server|Trusted Services Server Configuration]]
