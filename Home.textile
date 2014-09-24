@@ -4,7 +4,7 @@ Message Security Layer (MSL) is an extensible and flexible secure messaging prot
 
 Each MSL message is associated with an entity. Cryptographic keys associated with the entity are used to authenticate the entity and integrity protect the message. Data, whether confidential or not, is typically encrypted during transport using cryptographic keys associated with the entity, but non-confidential data may also be transmitted without encryption. Messages are optionally associated with a user by including data that can be used to authenticate the user. Messages are optionally protected against replay through the use of a non-replayable ID synchronized between the communicating entities.
 
-Session key establishment is also supported through the use of key exchange mechanisms. It may be necessary to establish a session keys before confidential data can be securely transmitted.
+Session key establishment is also supported through the use of key exchange mechanisms. It may be necessary to establish session keys before confidential data can be securely transmitted.
 
 The authentication and key exchange schemes are not explicitly defined and must be provided in order to create a secure deployment of the MSL protocol. The general approach by which messages are authenticated and key exchange occurs are documented below in [[Entity Authentication]], [[User Authentication]], and [[Key Exchange]].
 
