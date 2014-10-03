@@ -75,6 +75,6 @@
 * [[Messaging Guide]]
 ** [[Crypto Failures|Crypto Failure Log Messages]]
 ** [[Information|Information Messages]]
-** [[Modifications|Modification Messages]]
-** [[Authorizations|Authorization Messages]]
+** [[Modification|Modification Messages]]
+** [[Authorization|Authorization Messages]]
 ** [[Command & Control|Command & Control Messages]]
