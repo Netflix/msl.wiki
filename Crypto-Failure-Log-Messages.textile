@@ -1,0 +1,25 @@
+There may be situations where crypto operations fail and client data would be useful to help diagnose and resolve the issue. In this case the client may send diagnostic data or log messages to the server along with the (potentially unauthenticated) entity identity. The server will respond acknowledging receipt.
+
+The client must take care to ensure no confidential or sensitive user-identifying or user-related data is included in message.
+
+This communication occurs between a trusted services network client and server.
+
+h3. Request Properties
+
+|_. Security Property |_. API Return Value |_. Reason |
+| Encryption Required | false | Crypto operations are not available. |
+| Integrity Protection Required | false | Crypto operations are not available. |
+| Non-Replayable Required | false | The data will be sent in the clear without integrity-protection, and thus can be easily extracted for reuse. |
+| Service Tokens Expected | false | The response will not include any service tokens. |
+| User Associated | @null@
+@null@ | The request is not associated with a user. |
+
+h3. Response Properties
+
+|_. Security Property |_. API Return Value |_. Reason |
+| Encryption Required | false | No confidential data will be returned. |
+| Integrity Protection Required | false | The client is unable to perform crypto operations and therefore unable to verify the server identity. |
+| Non-Replayable Required | false | Responses are always non-replayable. |
+| Service Tokens Expected | false | The response is the last communication for this MSL transaction. Therefore no service tokens are expected in response to the response. |
+| User Associated | @null@
+@null@ | The trusted services response is not associated with a user. |
