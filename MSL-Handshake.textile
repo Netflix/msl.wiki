@@ -2,4 +2,4 @@ A MSL handshake is a message containing no payload chunks sent for the purpose o
 
 The following is one possible MSL handshake message sequence, when no master tokens have already been issued.
 
-!https://github.com/Netflix/msl/raw/master/images/mslhandshake.png!
+!https://github.com/Netflix/msl/raw/gh-pages/images/mslhandshake.png!
