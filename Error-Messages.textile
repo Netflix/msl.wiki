@@ -40,6 +40,12 @@ h4. Error Data
 | timestamp | creation time in seconds since the epoch |
 | usermsg | user-consumable error message |
 
+h5. Timestamp
+
+The header creation timestamp based off the sender's clock. The recipient may use this value to determine if master tokens and user ID tokens issued by the sender are renewable or expired.
+
+There is no guarantee the sender time is the real time and the existence of this value does not imply the sender and recipient times should be synchronized.
+
 h5. Error Code
 
 The error code identifies the error that occurred. The receiving entity should use this code to decide upon the correct error handling logic.
