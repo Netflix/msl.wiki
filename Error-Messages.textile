@@ -23,6 +23,7 @@ h4. Error Data
 <pre><code>errordata = {
   "#mandatory" : [ "messageid", "errorcode" ],
   "recipient" : "string",
+  "timestamp" : "int64(0,2^53^)",
   "messageid" : "int64(0,2^53^)",
   "errorcode" : "int32(0,-)",
   "internalcode" : "int32(0,-)",
@@ -36,6 +37,7 @@ h4. Error Data
 | internalcode | service-specific error code |
 | messageid | message ID |
 | recipient | intended recipient's entity identity |
+| timestamp | creation time in seconds since the epoch |
 | usermsg | user-consumable error message |
 
 h5. Error Code
@@ -94,14 +96,14 @@ h6. SSO Token Rejected
 
 The single-sign-on token included in the user authentication data was rejected because it is expired, malformed, or invalid. The sender should perform user authentication using the same user authentication scheme but with new user authentication data containing a new single-sign-on token.
 
-h6. Internal Code
-
-An internal error code defined by the sending entity's MSL stack implementation. This code may be used to help identify the problem encountered.
-
-h6. Error Message
+h5. Error Message
 
 Text defined by the sending entity's MSL stack implementation that is not intended for user consumption. This text may be used to help identify the problem encountered.
 
-h6. User Message
+h5. Internal Code
+
+An internal error code defined by the sending entity's MSL stack implementation. This code may be used to help identify the problem encountered.
+
+h5. User Message
 
 User consumable text defined by the sending application or MSL stack implementation that may be displayed to the user upon receipt of the error message. If included this text should be localized.
