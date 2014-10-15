@@ -69,6 +69,7 @@ h4. Header Data
 | renewable | master token and user ID token renewable |
 | sender | sender's entity identity |
 | servicetokens | service tokens ([[servicetoken|Service Tokens#service-token-representation]]) |
+| timestamp | creation time in seconds since the epoch |
 | userauthdata | user authentication data ([[userauthdata|User Authentication#user-authentication-data-representation]]) |
 | useridtoken | user ID token ([[useridtoken|User Authentication#user-id-token-representation]]) |
 
