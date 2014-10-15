@@ -96,13 +96,13 @@ h6. SSO Token Rejected
 
 The single-sign-on token included in the user authentication data was rejected because it is expired, malformed, or invalid. The sender should perform user authentication using the same user authentication scheme but with new user authentication data containing a new single-sign-on token.
 
-h5. Error Message
-
-Text defined by the sending entity's MSL stack implementation that is not intended for user consumption. This text may be used to help identify the problem encountered.
-
 h5. Internal Code
 
 An internal error code defined by the sending entity's MSL stack implementation. This code may be used to help identify the problem encountered.
+
+h5. Error Message
+
+Text defined by the sending entity's MSL stack implementation that is not intended for user consumption. This text may be used to help identify the problem encountered.
 
 h5. User Message
 
