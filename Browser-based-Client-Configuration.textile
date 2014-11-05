@@ -8,7 +8,7 @@ In addition to preventing the exposure or unauthorized use of keys by JavaScript
 
 h3. Entity Authentication
 
-The pre-shared keys and model group keys entity authentication schemes will be supported. The keys will be made available to JavaScript via the WebCrypto Key Discover API. The key ID values will be identical and uniquely identify the entity.
+The pre-shared keys and model group keys entity authentication schemes will be supported. The keys will be made available to JavaScript via the WebCrypto Key Discovery API. The key ID values will be identical and uniquely identify the entity.
 
 h3. User Authentication
 
