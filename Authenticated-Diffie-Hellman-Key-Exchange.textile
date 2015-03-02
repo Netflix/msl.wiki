@@ -2,7 +2,7 @@ Authenticated Diffie-Hellman uses the Web Crypto API generateKey and deriveKey f
 
 The use of an additional key ensures that only the parties with access to the key bits can derive the session keys, and thus prevents man-in-the-middle attacks that would otherwise be possible with standard Diffie-Hellman. When coupled with the pre-shared keys Kpw or model group keys Kdw wrapping key, this scheme guarantees that key exchange is being performed for the requesting entity and also provides perfect forward secrecy.
 
-The wrapping key Kwrap is used to limit use of a single key for all deriveKey operations in much the same was as the session keys are time-limited to restrict their usage. Use of a previously issued Kwrap instead of Kpw or Kdw is likely to be more efficient as the Kpw and Kdw keys require a higher level of security due to their permanent nature.
+The wrapping key Kwrap is used to limit use of a single key for all deriveKey operations in much the same way as the session keys are time-limited to restrict their usage. Use of a previously issued Kwrap instead of Kpw or Kdw is likely to be more efficient as the Kpw and Kdw keys require a higher level of security due to their permanent nature.
 
 The master token entity is expected to persist the derivation key and derive data for use in the next key exchange.
 
