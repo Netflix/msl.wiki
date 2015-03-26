@@ -31,7 +31,7 @@ h3. Authentication Data Representation
 
 h3. Encryption
 
-The encryption algortihm is AES/CBC/PKCS5Padding and the initialization vector is randomly chosen. Ciphertext is encapsulated within a version 1 MSL ciphertext envelope.
+The encryption algorithm is AES/CBC/PKCS5Padding and the initialization vector is randomly chosen. Ciphertext is encapsulated within a version 1 MSL ciphertext envelope.
 
 h3. Authentication
 
