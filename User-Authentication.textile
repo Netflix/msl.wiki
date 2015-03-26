@@ -54,7 +54,7 @@ The master token entity is expected to persist the user ID tokens associated wit
 
 It is not necessary, although permitted, for the issuing entity to persist user ID tokens. User ID tokens will be included on any received messages associated with a user.
 
-7.2.1.1. User ID Token Representation
+h4. User ID Token Representation
 
 <pre><code>useridtoken = {
   "#mandatory" : [ "tokendata", "signature" ],
