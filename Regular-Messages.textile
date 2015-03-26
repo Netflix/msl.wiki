@@ -19,6 +19,7 @@ A message must be marked renewable if any of the following conditions are met:
 * User authentication data will be sent and the local entity does not have a master token and its entity authentication scheme does not support encryption and integrity protection.
 * The application data must be non-replayable and the local entity does not have a master token.
 * The application expects to receive service tokens in response to this message and the local entity does not have a master token, or does not have a user ID token and user authentication data will be sent.
+
 A message may be marked renewable if any of the following conditions are met:
 * The local entity does not have a master token or its master token is renewable.
 * The local entity does not have a user ID token and user authentication data will be sent.
