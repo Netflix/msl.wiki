@@ -75,7 +75,7 @@ h4. Master Token Data
 
 <pre><code>mastertokendata = {
   "#mandatory" : [ "renewalwindow", "expiration", "sequencenumber", "serialnumber", "sessiondata" ],
-  "renewalwindow" : "int64(0,2^53^",
+  "renewalwindow" : "int64(0,2^53^)",
   "expiration" : "int64(0,2^53^)",
   "sequencenumber" : "int64(0,2^53^)",
   "serialnumber" : "int64(0,2^53^)",
