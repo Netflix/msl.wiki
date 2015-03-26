@@ -6,7 +6,7 @@ The sender of a message may optionally identify the user by including one of two
  
 A message may also choose to include both user authentication data and a user ID token to confirm that the user is still in possession of their user credentials and that the user credentials have not been revoked. In this case the user authentication data and user ID token must both identify the same user or the message will be rejected. The frequency at which this occurs should be chosen to achieve a balance between confidence of a user's identity and the cost of performing user authentication, and should be enforced by the entity receives the message.
 
-It is generally desirable to migrate from user authentication to master token authentication because:
+It is generally desirable to migrate from user authentication to user ID token authentication because:
 * Authentication of user credentials is generally more computationally expensive.
 * Limiting the time during which user credentials are known reduces the chance of accidental leakage.
 
