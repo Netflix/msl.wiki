@@ -1,4 +1,4 @@
-The [[Message Security Layer (MSL) Protocol|Home]] does not require that application data be transported with any specific security properties. Although encryption and integrity protection will automatically be provided whenever possible, the application must explicitly specify the security properties required by the data being sent. The MSL stack will then ensure the data is only transmitted if it can satisfy those requirements.
+The [[Message Security Layer (MSL) Framework|Home]] does not require that application data be transported with any specific security properties. Although encryption and integrity protection will automatically be provided whenever possible, the application must explicitly specify the security properties required by the data being sent. The MSL stack will then ensure the data is only transmitted if it can satisfy those requirements.
 
 The message-specific properties that must be specified when sending a message are:
 * Is encryption required?
