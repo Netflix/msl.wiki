@@ -41,6 +41,7 @@
 * [[Configuration Guide]]
 ** [[Entity Authentication|Entity Authentication (Configuration)]]
 *** [[Unauthenticated|Unauthenticated Entity Authentication]]
+*** [[Unauthenticated Suffixed|Unauthenticated Suffixed Entity Authentication]]
 *** [[Provisioned|Provisioned Entity Authentication]]
 *** [[Pre-shared Keys or Model Group Keys|Pre-shared Keys or Model Group Keys Entity Authentication]]
 *** [[RSA|RSA Entity Authentication]]
