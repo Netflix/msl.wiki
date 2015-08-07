@@ -1,0 +1,13 @@
+The unauthenticated suffixed entity authentication scheme does not provide encryption or authentication and only identifies the entity. Therefore entity identities can be harvested and spoofed. The benefit of this authentication scheme is that the entity has control over its identity. This may be useful if the identity is derived from or related to other data, or if retaining the identity is desired across state resets or in the event of MSL errors requiring entity re-authentication.
+
+The root may be a shared value common to multiple entities with a suffix that uniquely identifies each entity. The entity identity is then constructed by concatenating the root and suffix with a @.@ character.
+
+This scheme is identified by the string @NONE_SUFFIXED@.
+
+h3. Authentication Data Representation
+
+<pre><code>authdata = {
+  "#mandatory" : [ "root", "suffix" ],
+  "root" : "string",
+  "suffix" : "string"
+}</code></pre>
