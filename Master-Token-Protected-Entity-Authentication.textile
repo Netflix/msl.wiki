@@ -1,0 +1,41 @@
+The master token protected entity authentication scheme is used to securely include entity authentication data in a message.
+
+Normally a message header includes entity authentication data in the clear which is necessary for the recipient to identify the authentication scheme and parse the authentication data without any prior knowledge. However this means the scheme and data can also be identified and parsed by any third party observer. By encrypting and integrity protecting this data with session keys previously established under a different identity, an entity may provide its true identity to a recipient without fear of unauthorized observation.
+
+Since the only way to authenticate a message using this authentication scheme is to encrypt or integrity protect the message using the encapsulated authentication data, this scheme cannot promise to provide encryption or integrity protection even though both of those properties may actually apply.
+
+This scheme is identified by the string @MT_PROTECTED@.
+
+h3. Authentication Data Representation
+
+<pre><code>authdata = {
+  "#mandatory" : [ "mastertoken", "authdata", "signature" ],
+  "mastertoken" : mastertoken,
+  "authdata" : "base64",
+  "signature" : "base64",
+}</code></pre>
+
+|_. Field |_. Description |
+| mastertoken | previously established master token |
+| authdata | Base64-encoded encrypted entity authentication data |
+| signature | Base64-encoded verification data of the encrypted entity authentication data |
+
+h4. Master Token
+
+A previously issued master token. The session keys associated with this master token will be used to encrypt and verify the encapsulated entity authentication data.
+
+h4. Authentication Data
+
+The encapsulated entity authentication data that identifies the sending entity. The encoded data has been encrypted with the master token's encryption key and algorithm.
+
+h4. Signature
+
+The verification data computed over the encrypted encapsulated encryption data, using the master token's signature key and algorithm.
+
+h3. Example Entity Authentication
+
+The following sequence diagram illustrates a typical usage of this entity authentication scheme.
+
+The first message exchange includes anonymous entity authentication data for the purpose of obtaining a master token and session keys. The second message exchange uses that master token and associated session keys to include the real entity authentication data in a secure manner.
+
+!https://github.com/Netflix/msl/raw/gh-pages/images/mt-protected.png!
