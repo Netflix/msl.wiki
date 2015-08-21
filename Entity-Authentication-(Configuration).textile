@@ -9,3 +9,4 @@ The following entity authentication schemes are documented:
 * [[NP-Ticket|NP-Ticket Entity Authentication]]
 * [[Trusted Proxy|Trusted Proxy Entity Authentication]]
 * [[Attested|Attested Entity Authentication]]
+* [[Master Token Protected|Master Token Protected Entity Authentication]]
