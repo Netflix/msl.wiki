@@ -48,6 +48,7 @@
 *** [[NP-Ticket|NP-Ticket Entity Authentication]]
 *** [[Trusted Proxy|Trusted Proxy Entity Authentication]]
 *** [[Attested|Attested Entity Authentication]]
+*** [[Master Token Protected|Master Token Protected Entity Authentication]]
 ** [[User Authentication|User Authentication (Configuration)]]
 *** [[Email/Password|Email/Password User Authentication]]
 *** [[Email/Password Hash|Email/Password Hash User Authentication]]
