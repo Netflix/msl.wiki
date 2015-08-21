@@ -2,7 +2,9 @@ The master token protected entity authentication scheme is used to securely incl
 
 Normally a message header includes entity authentication data in the clear which is necessary for the recipient to identify the authentication scheme and parse the authentication data without any prior knowledge. However this means the scheme and data can also be identified and parsed by any third party observer. By encrypting and integrity protecting this data with session keys previously established under a different identity, an entity may provide its true identity to a recipient without fear of unauthorized observation.
 
-Since the only way to authenticate a message using this authentication scheme is to encrypt or integrity protect the message using the encapsulated authentication data, this scheme cannot promise to provide encryption or integrity protection even though both of those properties may actually apply.
+The message will be encrypted and/or signed with the crypto context associated with the encapsulated entity authentication data. This is necessary because messages are authenticated by decrypting and/or verifying the message data, and it is the encapsulated entity identity that needs to be verified.
+
+Since master token protected entity authentication data may encapsulate entity authentication data of any arbitrary authentication scheme, there is no way to know if the crypto context used provides encryption or integrity protection. Therefore the master token protected entity authentication scheme cannot promise to provide encryption or integrity protection, even if both of those message properties may actually apply.
 
 This scheme is identified by the string @MT_PROTECTED@.
 
