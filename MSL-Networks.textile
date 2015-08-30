@@ -2,7 +2,7 @@ There are two types of MSL networks: trusted services and peer-to-peer.
 
 h2. Trusted Services
 
-The use of a single master token for all MSL transactions creates a network of trust between the master token entity and all services capable of accepting the master token. Once a master token has been issued, its associated session keys are used by all entities to encrypt and authenticate messages. This is done as an optimization as entity authentication may more computationally expensive or unable to provide encryption or authentication.
+The use of a single master token for all MSL transactions creates a network of trust between the master token entity and all services capable of accepting the master token. Once a master token has been issued, its associated session keys are used by all entities to encrypt and authenticate messages. This is done as an optimization, as entity authentication may be more computationally expensive or unable to provide encryption or authentication.
 
 The resulting MSL network is one in which any participating entity can communicate with any other participating entity by using the master token. Said another way, the use of a master token makes it so all messages appear to be originating from the master token entity regardless of the actual entity creating and sending the message. To prevent unintended forwarding of messages, when using a master token the sending entity includes its own identity in messages it creates. It is assumed that all services in the MSL network are implicitly trusted but the master token entity does not have to be trusted.
 
