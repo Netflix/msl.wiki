@@ -5,7 +5,6 @@ This scheme is identified by the string @NETFLIXID@.
 h3. Authentication Data Representation
 
 <pre><code>authdata = {
-  "#mandatory" : [ "netflixid" ],
   "netflixid" : "string",
   "securenetflixid" : "string"
 }</code></pre>
@@ -18,4 +17,4 @@ h4. Netflix ID Cookies
 
 The Netflix ID cookie and Secure Netflix ID cookie are HTTP cookies issued by the Netflix web site after subscriber login. The Netflix ID cookie is encrypted and identifies the subscriber and analogous to a subscriber's username. The Secure Netflix ID cookie is tied to a Netflix ID cookie and only sent over HTTPS and analogous to a subscriber's password.
 
-In some cases the Secure Netflix ID cookies will be unavailable to the MSL stack or application. If the Secure Netflix ID cookie is absent in the above data structure the HTTP cookie headers will be queried for it, when HTTPS is used as the underlying transport protocol.
+In some cases the Netflix ID and Secure Netflix ID cookies will be unavailable to the MSL stack or application. If either or both of the Netflix ID or Secure Netflix ID cookies are absent in the above data structure the HTTP cookie headers will be queried for it; this is only acceptable when HTTPS is used as the underlying transport protocol.
