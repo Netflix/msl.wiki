@@ -107,7 +107,7 @@ New session keys must be created when renewing the master token.
 
 bq. *Master Token Renewal & Expiration Pseudocode*
 <pre><code>boolean acceptMessage = !masterToken.isExpired() || (message.isRenewable() && message.hasKeyRequestData());
-boolean renewMasterToken = (masterToken.isRenewable() || !masterToken.isNewest()) && message.isRenewable() && message.hasKeyRequestData();</code></pre>
+boolean renewMasterToken = masterToken.isRenewable() && message.isRenewable() && message.hasKeyRequestData();</code></pre>
 
 If a message is rejected an error will be returned to the sender which will be passed up to the application.
 

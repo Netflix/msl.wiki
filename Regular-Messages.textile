@@ -156,7 +156,6 @@ h4. 2. Key Response Data
 
 If a request message is renewable and includes key request data the response message must include key response data if any of the following conditions are met:
 * The request message contains a renewable or expired master token.
-* The request message contains a master token that is not the newest master token.
 * The request message contains entity authentication data.
 
 h4. 3. User ID Token
