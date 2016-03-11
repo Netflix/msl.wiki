@@ -27,6 +27,8 @@ h4. Mechanism & Public Key
 The following mechanisms are associated public key formats are currently supported.
 
 |_. Field |_. Public Key Format |_. Description |
+| RSA | SPKI | RSA-OAEP encrypt/decrypt |
+| ECC | SPKI | ECIES encrypt/decrypt |
 | JWEJS_RSA | SPKI | RSA-OAEP JSON Web Encryption JSON Serialization |
 | JWE_RSA | SPKI | RSA-OAEP JSON Web Encryption Compact Serialization |
 | JWK_RSA | SPKI | RSA-OAEP JSON Web Key |
@@ -47,6 +49,10 @@ h3. Key Response Data
 | keypairid | key pair ID |
 
 h3. Mechanisms
+
+h4. RSA-OAEP & ECIES
+
+The responding MSL stack will generate random encryption and HMAC keys. The raw binary form of the keys will be encrypted using RSA/ECB/OAEPPadding or ECIES with the RSA or ECC public key.
 
 h4. RSA-OAEP JSON Web Encryption (Compact and JSON Serialization)
 
