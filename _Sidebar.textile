@@ -45,6 +45,7 @@
 *** [[Provisioned|Provisioned Entity Authentication]]
 *** [[Pre-shared Keys or Model Group Keys|Pre-shared Keys or Model Group Keys Entity Authentication]]
 *** [[RSA|RSA Entity Authentication]]
+*** [[X.509|X.509 Entity Authentication]]
 *** [[NP-Ticket|NP-Ticket Entity Authentication]]
 *** [[Trusted Proxy|Trusted Proxy Entity Authentication]]
 *** [[Attested|Attested Entity Authentication]]
