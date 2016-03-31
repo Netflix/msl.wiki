@@ -1,6 +1,6 @@
 bq. This entity authentication scheme has not been fully designed or implemented yet.
 
-The provisioned entity authentication scheme does not provide encryption or authentication. It also does not identify the entity. When coupled with the appropriate key exchange mechanism the entity can request its identity from a remote entity. This scheme can prevent identities from being harvested or spoofed, but does not allow an entity to have control over its identity or retain its identity across state resets or in the event of MSL errors requiring entity re-authentication.
+The provisioned entity authentication scheme does not provide encryption or authentication. It also does not identify the entity. When coupled with the appropriate key exchange mechanism the entity can request its identity from a remote entity. This scheme can prevent identities from being harvested or spoofed, but does not allow an entity to have control over its identity or necessarily retain its identity across state resets or in the event of MSL errors requiring entity re-authentication.
 
 To satisfy the objective that all messages identify the sending entity, when using this scheme the MSL stack must retrieve an identity through a MSL handshake prior to transport of application data.
  
