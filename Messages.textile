@@ -83,7 +83,7 @@ Once a master token has been issued, all entities participating in a trusted ser
 
 h5. Recipient
  
-The entity identity of the message's intended recipient. This value is only included if the sender knows the recipient's identity.
+The entity identity of the message's intended recipient. This value is only included if the sender knows the recipient's identity and the header data will be encrypted.
  
 The message must be rejected by the receiving entity if a recipient is specified and it is not equal to the receiving entity identity.
 
