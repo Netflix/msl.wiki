@@ -115,7 +115,7 @@ The master token issuing entity may discard the non-replayable ID value associat
 
 h5. Renewable & Key Request Data
 
-This flag is set by an sender if it is prepared to accept a new master token and session keys, or a new user ID token, in response to this message. It does not indicate the response must return a new master token and session keys or a new user ID token. The master token and session keys can be renewed independent of the user ID token.
+This flag is set by a sender if it is prepared to accept a new master token and session keys, or a new user ID token, in response to this message. It does not indicate the response must return a new master token and session keys or a new user ID token. The master token and session keys can be renewed independent of the user ID token.
 
 Setting this flag requires one or more key request data to be included in the message. One key request data should be included for each key exchange scheme the sender is willing to accept key response data for; the receiver will select the key exchange scheme it wishes to use if it decides to renew the session keys. If no key request data is included only the user ID token may be renewed.
 
