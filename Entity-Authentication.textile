@@ -11,7 +11,7 @@ It is generally desired to migrate from entity authentication to master token au
 
 Entity authentication must occur prior to user authentication, although possibly within the same MSL transaction. It is assumed that entity authentication is always possible (i.e. there is no application state where a message cannot include entity authentication data or a master token).
  
-Successful cryptographic verification of the message data using the key(s) associated with the entity authentication data or master token serves to authenticate the entity as well as verify the message data has not been tampered with. The encryption key(s) associated with the entity authentication data or master token are used to encrypt the message data while during transmission.
+Successful cryptographic verification of the message data using the key(s) associated with the entity authentication data or master token serves to authenticate the entity as well as verify the message data has not been tampered with. The encryption key(s) associated with the entity authentication data or master token are used to encrypt the message data during transmission.
 
 h2. Entity Authentication Data
 
