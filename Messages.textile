@@ -95,7 +95,7 @@ There is no guarantee the sender time is the real time and the existence of this
 
 h5. Message ID
 
-The message ID is a number against with payload chunks are bound.
+The message ID is a number against which payload chunks are bound.
 
 To protect against replay, if the message is a response to another message, the message ID of the response message must be equal to the message ID of the request message plus one. When incrementing the message ID for a response message, the maximum message ID is equal to 2<sup>53</sup> after which it wraps around to 0. If the message ID of a response message does not equal the expected value the receiving entity must reject the message.
 
