@@ -51,7 +51,7 @@ The MDX authentication data is constructed by the controller and sent to the tar
 
 h4. Signature
 
-The signature algorithmis HmacSHA256 and is computed over the binary representation of the MDX authentication data. The master token or CTicket HMAC-SHA256 session key is used.
+The signature algorithm is HmacSHA256 and is computed over the binary representation of the MDX authentication data. The master token or CTicket HMAC-SHA256 session key is used.
 
 h3. JSON MDX Authentication Data
 
