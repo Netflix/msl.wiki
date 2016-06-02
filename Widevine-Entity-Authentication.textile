@@ -1,0 +1,23 @@
+The Widevine entity authentication scheme is used by devices with the Widevine CDM. It does not provide encryption or authentication and only identifies the entity. Therefore entity identities can be harvested and spoofed. The entity identity is composed from the provided device type and Widevine key request data. The Widevine CDM properties can be extracted from the key request data.
+
+When coupled with the [[Widevine|Widevine Key Exchange]] key exchange scheme, the entity identity can be cryptographically validated by comparing the entity authentication key request data against the key exchange key request data.
+
+Note that the local entity will not know its entity identity when using this scheme.
+
+This scheme is identified by the string @WIDEVINE@.
+
+h3. Authentication Data Representation
+
+<pre><code>authdata = {
+  "#mandatory" : [ "devtype", "keyrequest" ],
+  "devtype" : "string",
+  "keyrequest" : "base64",
+}</code></pre>
+
+|_. Field |_. Description |
+| devtype | Local entity device type |
+| keyrequest | Base64-encoded Widevine key request |
+
+h4. Device Type
+
+An arbitrary value identifying the device type the local entity wishes to assume. The data inside the Widevine key request may be optionally used to validate the claimed device type.
