@@ -47,6 +47,7 @@
 *** [[RSA|RSA Entity Authentication]]
 *** [[X.509|X.509 Entity Authentication]]
 *** [[NP-Ticket|NP-Ticket Entity Authentication]]
+*** [[Widevine|Widevine Entity Authentication]]
 *** [[Trusted Proxy|Trusted Proxy Entity Authentication]]
 *** [[Attested|Attested Entity Authentication]]
 *** [[Master Token Protected|Master Token Protected Entity Authentication]]
