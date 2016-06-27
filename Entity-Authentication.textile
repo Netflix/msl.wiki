@@ -47,6 +47,7 @@ h2. Master Tokens
 A master token contains an entity identity and session keys. The entity identified inside the master token is referred to as the master token entity.
 
 The sender of a message may request the establishment of session keys for use with future MSL transactions. To request session keys, the sender can include one or more key request data in the MSL header of the request. The recipient can then issue or renew a master token and session keys, and return the session keys to the sender by including key response data in the MSL header of the response.
+
 When renewing a master token, the issuing entity has an opportunity to decide if the master token should be renewed or not. It may be the entity is no longer recognized or the existing master token is no longer trusted and the master token will not be renewed.
 
 From then on, the sender may use the master token to identify itself and successful decryption and authentication of the message by the recipient implies the identity contained in the master token.
