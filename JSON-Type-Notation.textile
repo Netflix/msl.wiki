@@ -1,12 +1,12 @@
-JSON Type Notation provides a lightweight way to specify the data type of a JSON object. Like JSON, it is easy for humans to read and write and easy for machines to parse and generate. JTON type values are specified in JSON, or more accurately in (a small subset of) Javascript. The JTON for a type mirrors the structure of the JSON values of that type. So a JTON object looks a lot like an _example_ of the type it specifies. People like examples.
+JSON Type Notation provides a lightweight way to specify the data types of an object. Typically the object will be represented as JSON, but this is not strictly necessary. Like JSON, JTON is easy for humans to read and write and easy for machines to parse and generate. JTON type values are specified in (a small subset of) JavaScript. The JTON for a type mirrors the structure of the values of that type. So a JTON object looks a lot like an _example_ of the type it specifies. People like examples.
 
-JTON does not attempt to encompass all possible JSON types. This is in the interest of simplicity. Nevertheless, JTON is powerful enough that it should not be overly constraining.
+JTON does not attempt to encompass all possible types. This is in the interest of simplicity. Nevertheless, JTON is powerful enough that it should not be overly constraining.
 
-In the following the term type _specifier_ refers to a *JTON* object and the term _value_ refers to a *JSON* value compliant to a type _specifier_.
+In the following the term type _specifier_ refers to a *JTON* object and the term _value_ refers to a value compliant to a type _specifier_.
 
 h2. Why JSON?
 
-JSON vs XML is a perennial debate. Aside from just following the crowd there is essentially one reason to choose JSON: simplicity. The "JSON specification":http://www.json.org is a single, simple, web page and pretty much completely defines the format. The simplicity of JSON is beautiful. Compare this to the many hundreds of pages of complex XML specifications (ok, that's not quite a fair comparison, but you get the point).
+JSON vs. XML is a perennial debate. Aside from just following the crowd there is essentially one reason to choose JSON: simplicity. The "JSON specification":http://www.json.org is a single, simple, web page and pretty much completely defines the format. The simplicity of JSON is beautiful. Compare this to the many hundreds of pages of complex XML specifications (ok, that's not quite a fair comparison, but you get the point).
 
 The simplicity of JSON has practical implications for software tools. JSON software tools are themselves simple, providing a basic set of functionality which is common across languages and implementations. Compare to XML tools where the many possible levels of complexity means that every tool or library provides a slightly different level of functionality.
 
@@ -20,7 +20,7 @@ h2. JSON Type Notation (JTON)
 
 h3. Objects
 
-The type specifier for a JSON object is a JSON object, called a _type object_. Each member of the type object specifies a possible member of a value object, except that member names beginning with '#' are reserved for additional type information. The values of the members of the type object are the type specifiers for the members of the value object (read it twice). 
+The type specifier for an object is a JSON object, called a _type object_. Each member of the type object specifies a possible member of a value object, except that member names beginning with '#' are reserved for additional type information. The values of the members of the type object are the type specifiers for the members of the value object (read it twice). 
 
 The following special member names are defined:
 
@@ -40,9 +40,9 @@ The following special member names are defined:
 
 h3. Arrays
 
-The type specifier for a variable-length JSON array is a JSON array with one element. The single element gives the type specifier for array elements.
+The type specifier for a variable-length array is a JSON array with one element. The single element gives the type specifier for array elements.
 
-A JSON array with a fixed number of elements greater than 1 (i.e. a tuple) can be specified as JSON array with that number of elements, each giving the type specified for the corresponding element in the value array.
+An array with a fixed number of elements greater than 1 (i.e. a tuple) can be specified as a JSON array with that number of elements, each element giving the type specified for the corresponding element in the array.
 
 h3. Basic Types
 
@@ -51,6 +51,7 @@ The type specifier for a basic type is a string beginning with one of the follow
 * *integer*
 * *string*
 * *hex*
+* *binary*
 * *base64*
 * *boolean*
 * *enum*
@@ -68,13 +69,13 @@ The _numbers_ specify the minimum and maximum values, where '-' means unbounded.
 
 Additional symbols *int16*, *int32*, *int64*, *uint16*, *uint32*, *uint64* and *double* are defined as shorthand for *integer* or *number* with the corresponding range (and accuracy) restrictions (as per their usual meanings from C++).
 
-The *string*, *base64* and *hex* specifiers can optionally be postfixed with a length qualifier:
+The *string*, *binary*, *base64* and *hex* specifiers can optionally be postfixed with a length qualifier:
 
 <pre><code>length-qualifier
     ( number )
     ( number, number-or-dash )</code></pre>
 
-The first form specifies a fixed length, the second form the minimum and maximum length. The length for *string* is the number of Unicode characters, for *hex* the number of hex characters and for *base64* the number of *encoded bytes*. hex values are not case-sensitive.
+The first form specifies a fixed length, the second form the minimum and maximum length. The length for *string* is the number of Unicode characters, for *hex* the number of hex characters, for *binary* the number of octets, and for *base64* the number of encoded octets. hex values are not case-sensitive.
 
 The *enum* specifier must be postfixed with an enum value list: 
 
