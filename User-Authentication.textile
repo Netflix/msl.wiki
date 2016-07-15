@@ -58,13 +58,13 @@ h4. User ID Token Representation
 
 <pre><code>useridtoken = {
   "#mandatory" : [ "tokendata", "signature" ],
-  "tokendata" : "base64",
-  "signature" : "base64"
+  "tokendata" : "binary",
+  "signature" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
-| signature | Base64-encoded signature envelope verifying the tokendata |
-| tokendata | Base64-encoded user ID token data ("usertokendata":#user-id-token-data) |
+| signature | signature envelope verifying the tokendata |
+| tokendata | user ID token data ("usertokendata":#user-id-token-data) |
 
 h4. User ID Token Data
 
@@ -74,7 +74,7 @@ h4. User ID Token Data
   "expiration" : "int64(0,2^53^)",
   "mtserialnumber" : "int64(0,2^53^)",
   "serialnumber" : "int64(0,2^53^)",
-  "userdata" : "base64",
+  "userdata" : "binary",
 }</code></pre>
 
 |_. Field |_. Description |
@@ -82,7 +82,7 @@ h4. User ID Token Data
 | mtserialnumber | master token serial number |
 | renewalwindow | when the renewal window opens in seconds since the epoch |
 | serialnumber | user ID token serial number |
-| userdata | Base64-encoded ciphertext envelope containing user identification data ("userdata":#user-data) |
+| userdata | ciphertext envelope containing user identification data ("userdata":#user-data) |
 
 h5. Renewal Window & Expiration
 

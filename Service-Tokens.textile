@@ -20,13 +20,13 @@ h4. Service Token Representation
 
 <pre><code>servicetoken = {
   "#mandatory" : [ "tokendata", "signature" ],
-  "tokendata" : "base64",
-  "signature" : "base64"
+  "tokendata" : "binary",
+  "signature" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
-| signature | Base64-encoded signature envelope verifying the tokendata |
-| tokendata | Base64-encoded service token data ("servicetokendata":#service-token-data) |
+| signature | signature envelope verifying the tokendata |
+| tokendata | service token data ("servicetokendata":#service-token-data) |
 
 h4. Service Token Data
 
@@ -37,7 +37,7 @@ h4. Service Token Data
   "uitserialnumber" : "int64(-1,2^53^)",
   "encrypted" : "boolean",
   "compressionalgo" : "enum(GZIP|LZW)",
-  "servicedata" : "base64"
+  "servicedata" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
@@ -45,7 +45,7 @@ h4. Service Token Data
 | encrypted | true if the token data is encrypted |
 | mtserialnumber | master token serial number, -1 if unbound |
 | name | service token unique name |
-| servicedata | Base64-encoded token data or Base64-encoded ciphertext envelope containing the token data |
+| servicedata | token data or ciphertext envelope containing the token data |
 | uitserialnumber | user ID token serial number, -1 if unbound |
 
 h5. Name

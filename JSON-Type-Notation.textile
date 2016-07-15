@@ -52,7 +52,6 @@ The type specifier for a basic type is a string beginning with one of the follow
 * *string*
 * *hex*
 * *binary*
-* *base64*
 * *boolean*
 * *enum*
 
@@ -69,13 +68,13 @@ The _numbers_ specify the minimum and maximum values, where '-' means unbounded.
 
 Additional symbols *int16*, *int32*, *int64*, *uint16*, *uint32*, *uint64* and *double* are defined as shorthand for *integer* or *number* with the corresponding range (and accuracy) restrictions (as per their usual meanings from C++).
 
-The *string*, *binary*, *base64* and *hex* specifiers can optionally be postfixed with a length qualifier:
+The *string*, *binary*, and *hex* specifiers can optionally be postfixed with a length qualifier:
 
 <pre><code>length-qualifier
     ( number )
     ( number, number-or-dash )</code></pre>
 
-The first form specifies a fixed length, the second form the minimum and maximum length. The length for *string* is the number of Unicode characters, for *hex* the number of hex characters, for *binary* the number of octets, and for *base64* the number of encoded octets. hex values are not case-sensitive.
+The first form specifies a fixed length, the second form the minimum and maximum length. The length for *string* is the number of Unicode characters, for *hex* the number of hex characters, and for *binary* the number of octets. *hex* values are not case-sensitive.
 
 The *enum* specifier must be postfixed with an enum value list: 
 

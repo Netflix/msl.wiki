@@ -11,12 +11,12 @@ h3. Authentication Data Representation
 <pre><code>authdata = {
   "#mandatory" : [ "devtype", "keyrequest" ],
   "devtype" : "string",
-  "keyrequest" : "base64",
+  "keyrequest" : "string",
 }</code></pre>
 
 |_. Field |_. Description |
 | devtype | Local entity device type |
-| keyrequest | Base64-encoded Widevine key request |
+| keyrequest | Widevine key request |
 
 h4. Device Type
 

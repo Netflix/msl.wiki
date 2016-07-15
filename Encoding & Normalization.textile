@@ -10,6 +10,6 @@ The following encoding formats are defined.
 
 h3. JSON Encoding
 
-MSL message data structures are represented as JSON objects and are encoded as Unicode text strings. When constructing or parsing text strings Unicode Normalization Form C (NFC) of canonical decomposition followed by canonical composition must be used. This is the default form used by JavaScriptCore. The text will then be encoded into binary as UTF-8.
+MSL message data structures are represented as JSON objects and are encoded as Unicode text strings. Binary data is Base64 encoded. When constructing or parsing text strings Unicode Normalization Form C (NFC) of canonical decomposition followed by canonical composition must be used. This is the default form used by JavaScriptCore. The text will then be encoded into binary as UTF-8.
 
 The first byte of a JSON object encoding is the left curly brace character '{'. This byte also marks the opening brace of the JSON object itself.

@@ -6,11 +6,11 @@ h3. Authentication Data Representation
 
 <pre><code>authdata = {
   "#mandatory" : [ "npticket" ],
-  "npticket" : "base64"
+  "npticket" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
-| npticket | Base64-encoded NP-Ticket |
+| npticket | NP-Ticket |
 
 h4. NP-Ticket
 

@@ -18,15 +18,15 @@ h4. Header Representation
   "#conditions" : [ "entityauthdata xor mastertoken" ],
   "entityauthdata" : entityauthdata,
   "mastertoken" : mastertoken,
-  "headerdata" : "base64",
-  "signature" : "base64"
+  "headerdata" : "binary",
+  "signature" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
 | entityauthdata | entity authentication data ([[entityauthdata|Entity Authentication#entity-authentication-data]]) |
-| headerdata | Base64-encoded header data or Base64-encoded ciphertext envelope containing the header data ("headerdata":#header-data) |
+| headerdata | header data or ciphertext envelope containing the header data ("headerdata":#header-data) |
 | mastertoken | master token ([[mastertoken|Entity Authentication#master-token]]) |
-| signature | Base64-encoded signature envelope verifying the headerdata |
+| signature | signature envelope verifying the headerdata |
 
 h5. Entity Authentication Data & Master Token
 
@@ -205,13 +205,13 @@ h4. Payload Chunk Representation
 
 <pre><code>payloadchunk = {
   "#mandatory" : [ "payload", "signature" ],
-  "payload" : "base64",
-  "signature" : "base64"
+  "payload" : "binary",
+  "signature" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
-| payload | Base64-encoded payload or Base64-encoded ciphertext envelope containing the payload ("payload":#payload) |
-| signature | Base64-encoded verification data of the payload |
+| payload | payload or ciphertext envelope containing the payload ("payload":#payload) |
+| signature | verification data of the payload |
 
 h4. Payload
 
@@ -221,12 +221,12 @@ h4. Payload
   "messageid" : "int64(0,2^53^)",
   "endofmsg" : "boolean",
   "compressionalgo" : "enum(GZIP|LZW)",
-  "data" : "base64"
+  "data" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
 | compressionalgo | compression algorithm used to compress the data |
-| data | Base64-encoded optionally compressed application data |
+| data | optionally compressed application data |
 | endofmsg | indicates if this is the last payload chunk of the message |
 | messageid | message ID |
 | sequencenumber | chunk sequence number |

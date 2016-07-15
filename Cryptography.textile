@@ -13,7 +13,7 @@
 
 The term signature is used throughout this document to refer to the authentication tag used to integrity protect data and authenticate the entity. The signature data may actually consist of an HMAC or some other form of authentication tag instead of a true cryptographic signature. The data structures also use the text "signature" for this field.
 
-Encryption and signature computation is always performed over binary data. When the data is a string it will be converted to its UTF-8 binary representation before performing encryption and sign operations, and the same binary representation will be included as Base64-encoded data in MSL messages. This ensures that the same binary data is used when performing decryption and verify operations.
+Encryption and signature computation is always performed over binary data. When the data is a string it will be converted to its UTF-8 binary representation before performing encryption and sign operations, and the same binary representation will be included in MSL messages. This ensures that the same binary data is used when performing decryption and verify operations.
 
 The following ciphertext and signature envelopes are defined. They may be used by specific entity authentication schemes, but will always be used when performing encryption or computing signatures using session keys. The envelopes are designed to allow detection of the version from the envelope data itself.
 
@@ -24,16 +24,16 @@ h3. Version 1
 <pre><code>cipherenvelope = {
   "#mandatory" : [ "keyid", "iv", "ciphertext", "sha256" ],
   "keyid" : "string",
-  "iv" : "base64",
-  "ciphertext" : "base64",
-  "sha256" : "base64"
+  "iv" : "binary",
+  "ciphertext" : "binary",
+  "sha256" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
-| ciphertext | Base64-encoded encrypted data |
-| iv | Base64-encoded initialization vector |
+| ciphertext | encrypted data |
+| iv | initialization vector |
 | keyed | encryption key ID |
-| sha256 | Base64-encoded SHA-256 hash of the encryption envelope |
+| sha256 | SHA-256 hash of the encryption envelope |
 
 h4. Key ID & SHA-256
 
@@ -49,14 +49,14 @@ bq. This version is not yet fully validated or in use.
   "#mandatory" : [ "version", "cipherspec", "ciphertext" ],
   "version" : "number",
   "cipherspec" : "string",
-  "iv" : "base64",
-  "ciphertext" : "base64"
+  "iv" : "binary",
+  "ciphertext" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
 | cipher spec | The encryption algorithm, mode, and padding |
-| ciphertext | Base64-encoded encrypted data |
-| iv | Base64-encoded initialization vector |
+| ciphertext | encrypted data |
+| iv | initialization vector |
 | version | The number '2' |
 
 h4. Cipher Specification
@@ -84,12 +84,12 @@ bq. This version is not fully validated or in use.
   "#mandatory" : [ "version", "algorithm", "signature" ],
   "version" : "number",
   "algorithm" : "string",
-  "signature" : "base64",
+  "signature" : "binary",
 }</code></pre>
 
 |_. Field |_. Description |
 | algorithm | The signature algorithm |
-| signature | Base64-encoded raw signature |
+| signature | raw signature |
 | version | The number '2' |
 
 h4. Algorithm

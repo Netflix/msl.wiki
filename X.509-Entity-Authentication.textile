@@ -8,7 +8,7 @@ h3. Authentication Data Representation
 
 <pre><code>authdata = {
   "#mandatory" : [ "x509certificate" ],
-  "x509certificate" : "base64",
+  "x509certificate" : "string",
 }</code></pre>
 
 |_. Field |_. Description |
