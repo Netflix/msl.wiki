@@ -16,18 +16,18 @@ The user authentication data is constructed by the target and sent to the authen
   "#mandatory" : [ "pin", "mdxauthdata", "signature" ],
   "#conditions" : [ mastertoken xor cticket ],
   "mastertoken" : mastertoken,
-  "cticket" : "base64",
+  "cticket" : "binary",
   "pin" : "string",
-  "mdxauthdata" : "base64",
-  "signature" : "base64"
+  "mdxauthdata" : "binary",
+  "signature" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
-| cticket | Base64-encoded controller CTicket or MSL token construct |
+| cticket | controller CTicket or MSL token construct |
 | mastertoken | controller master token |
-| mdxauthdata | controller-produced Base64-encoded MDX authentication data (mdxauthdata) |
+| mdxauthdata | controller-produced MDX authentication data (mdxauthdata) |
 | pin | MDX target PIN |
-| signature | controller-produced Base64-encoded verification data of the MDX authentication data |
+| signature | controller-produced verification data of the MDX authentication data |
 
 h4. Master Token or CTicket
 
@@ -62,13 +62,13 @@ MSL-based controllers that include their master token represent the MDX authenti
   "useridtoken" : useridtoken,
   "action" : "string",
   "nonce" : "int32(0,-)"
-  "pin" : "base64",
+  "pin" : "binary",
 }</code></pre>
 
 |_. Field |_. Description |
 | action | the string value 'userauth' |
 | nonce | controller authorization nonce |
-| pin | Base64-encoded encrypted controller PIN |
+| pin | encrypted controller PIN |
 | useridtoken | controller user ID token |
 
 h4. User ID Token

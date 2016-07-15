@@ -10,13 +10,13 @@ h3. Key Request Data
   "#mandatory" : [ "keypairid", "mechanism", "publickey" ],
   "keypairid" : "string",
   "mechanism" : "string",
-  "publickey" : "base64"
+  "publickey" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
 | keypairid | key pair ID |
 | mechanism | asymmetric key type |
-| publickey | Base64-encoded public key |
+| publickey | public key |
 
 h4. Key Pair ID
 
@@ -39,13 +39,13 @@ h3. Key Response Data
 <pre><code>keydata = {
   "#mandatory" : [ "keypairid", "encryptionkey", "hmackey" ],
   "keypairid" : "string",
-  "encryptionkey" : "base64",
-  "hmackey" : "base64"
+  "encryptionkey" : "binary",
+  "hmackey" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
-| encryptionkey | Base64-encoded wrapped encryption key |
-| hmackey | Base64-encoded wrapped HMAC key |
+| encryptionkey | wrapped encryption key |
+| hmackey | wrapped HMAC key |
 | keypairid | key pair ID |
 
 h3. Mechanisms

@@ -17,12 +17,12 @@ h3. Key Request Data
 <pre><code>keydata = {
   "#mandatory" : [ "mechanism" ],
   "mechanism" : "enum(PSK|MGK|WRAP)",
-  "wrapdata" : "base64",
+  "wrapdata" : "binary",
 }</code></pre>
 
 |_. Field |_. Description |
 | mechanism | mechanism for wrapping and unwrapping the new wrapping key |
-| wrapdata | Base64-encoded wrapped previous Kwrap |
+| wrapdata | wrapped previous Kwrap |
 
 h4. Mechanism
 
@@ -40,17 +40,17 @@ h3. Key Response Data
 
 <pre><code>keydata = {
   "#mandatory" : [ "wrapkey", "wrapdata", "encryptionkey", "hmackey" ],
-  "wrapkey" : "base64",
-  "wrapdata" : "base64",
-  "encryptionkey" : "base64",
-  "hmackey" : "base64",
+  "wrapkey" : "binary",
+  "wrapdata" : "binary",
+  "encryptionkey" : "binary",
+  "hmackey" : "binary",
 }</code></pre>
 
 |_. Field |_. Description |
-| encryptionkey | Base64-encoded JWE+JWK wrapped new Kenc |
-| hmackey | Base64-encoded JWE+JWK wrapped new Khmac |
-| wrapdata | Base64-encoded Kissuer-wrapped new Kwrap |
-| wrapkey | Base64-encoded JWE+JWK wrapped new Kwrap |
+| encryptionkey | JWE+JWK wrapped new Kenc |
+| hmackey | JWE+JWK wrapped new Khmac |
+| wrapdata | Kissuer-wrapped new Kwrap |
+| wrapkey | JWE+JWK wrapped new Kwrap |
 
 h4. Wrap Key & Wrap Data
 

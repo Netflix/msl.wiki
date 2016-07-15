@@ -5,14 +5,14 @@ h4. Error Header Representation
 <pre><code>errorheader = {
   "#mandatory" : [ "entityauthdata", "errordata", "signature" ],
   "entityauthdata" : entityauthdata,
-  "errordata" : "base64",
-  "signature" : "base64"
+  "errordata" : "binary",
+  "signature" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
 | entityauthdata | entity authentication data ([[entityauthdata|Entity Authentication#entity-authentication-data-representation]]) |
-| errordata | Base64-encoded error data or Base64-encoded ciphertext envelope containing the error data ("errordata":#errordata) |
-| signature | Base64-encoded signature envelope verifying the errordata |
+| errordata | error data or ciphertext envelope containing the error data ("errordata":#errordata) |
+| signature | signature envelope verifying the errordata |
 
 h5. Entity Authentication Data
 

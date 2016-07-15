@@ -16,15 +16,15 @@ h3. Key Request Data
   "#mandatory" : [ "mechanism", "parametersid", "publickey" ],
   "mechanism" : "enum(PSK|MGK|WRAP)",
   "parametersid" : "string",
-  "publickey" : "base64",
-  "wrapdata" : "base64",
+  "publickey" : "binary",
+  "wrapdata" : "binary",
 }</code></pre>
 
 |_. Field |_. Description |
 | mechanism | mechanism for wrapping and unwrapping the new wrapping key |
 | parametersid | Diffie-Hellman parameters identifier |
-| publickey | Base64-encoded Diffie-Hellman public key |
-| wrapdata | Base64-encoded wrapped previous Kwrap |
+| publickey | Diffie-Hellman public key |
+| wrapdata | wrapped previous Kwrap |
 
 h4. Mechanism
 
@@ -50,14 +50,14 @@ h3. Key Response Data
 
 <pre><code>keydata =
   "#mandatory" : [ "wrapdata", "publickey", "parametersid" ],
-  "wrapdata" : "base64",
-  "publickey" : "base64",
+  "wrapdata" : "binary",
+  "publickey" : "binary",
   "parametersid" : "string",
 }</code></pre>
 
 |_. Field |_. Description |
-| wrapdata | Base64-encoded Kissuer wrapped new Kwrap |
-| publickey | Base64-encoded Diffie-Hellman public key |
+| wrapdata | Kissuer wrapped new Kwrap |
+| publickey | Diffie-Hellman public key |
 | parametersid | Diffie-Hellman parameters identifier |
 
 h4. Wrap Data

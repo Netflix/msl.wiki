@@ -63,13 +63,13 @@ h4. Master Token Representation
 
 <pre><code>mastertoken = {
   "#mandatory" : [ "tokendata", "signature" ],
-  "tokendata" : "base64",
-  "signature" : "base64"
+  "tokendata" : "binary",
+  "signature" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
-| signature | Base64-encoded signature envelope verifying the tokendata |
-| tokendata | Base64-encoded master token data ("mastertokendata":#master-token-data) |
+| signature | signature envelope verifying the tokendata |
+| tokendata | master token data ("mastertokendata":#master-token-data) |
 
 h4. Master Token Data
 
@@ -79,7 +79,7 @@ h4. Master Token Data
   "expiration" : "int64(0,2^53^)",
   "sequencenumber" : "int64(0,2^53^)",
   "serialnumber" : "int64(0,2^53^)",
-  "sessiondata" : "base64",
+  "sessiondata" : "binary",
 }</code></pre>
 
 |_. Field |_. Description |
@@ -87,7 +87,7 @@ h4. Master Token Data
 | renewalwindow | when the renewal window opens in seconds since the epoch |
 | sequencenumber | master token sequence number |
 | serialnumber | master token serial number |
-| sessiondata | Base64-encoded ciphertext envelope containing the session data ("sessiondata":#session-data) |
+| sessiondata | ciphertext envelope containing the session data ("sessiondata":#session-data) |
 
 h5. Renewal Window, Expiration, & Sequence Number
 
@@ -123,13 +123,13 @@ h4. Session Data
   "#mandatory" : [ "identity", "encryptionkey", "hmackey" ],
   "issuerdata" : object,
   "identity" : "string",
-  "encryptionkey" : "base64",
-  "hmackey" : "base64"
+  "encryptionkey" : "binary",
+  "hmackey" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
-| encryptionkey | Base64-encoded encryption session key |
-| hmackey | Base64-encoded HMAC session key |
+| encryptionkey | encryption session key |
+| hmackey | HMAC session key |
 | identity | master token entity identity |
 | issuerdata | master token issuer data |
 

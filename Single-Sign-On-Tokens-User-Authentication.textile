@@ -10,7 +10,7 @@ h3. Authentication Data Representation
                     xor (email and password)
                     xor (netflixid and securenetflixid))",
   "mechanism" : "string",
-  "token" : "base64",
+  "token" : "binary",
   "email" : "string",
   "password" : "string",
   "netflixid" : "string",
