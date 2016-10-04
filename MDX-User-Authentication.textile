@@ -16,14 +16,14 @@ The user authentication data is constructed by the target and sent to the authen
   "#mandatory" : [ "pin", "mdxauthdata", "signature" ],
   "#conditions" : [ mastertoken xor cticket ],
   "mastertoken" : mastertoken,
-  "cticket" : "string",
+  "cticket" : "binary",
   "pin" : "string",
   "mdxauthdata" : "binary",
   "signature" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
-| cticket | Base64-encoded controller CTicket or MSL token construct |
+| cticket | controller CTicket or MSL token construct |
 | mastertoken | controller master token |
 | mdxauthdata | controller-produced MDX authentication data (mdxauthdata) |
 | pin | MDX target PIN |
