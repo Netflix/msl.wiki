@@ -13,14 +13,14 @@ h3. Authentication Data Representation
 <pre><code>authdata = {
   "#mandatory" : [ "mastertoken", "authdata", "signature" ],
   "mastertoken" : mastertoken,
-  "authdata" : "base64",
-  "signature" : "base64",
+  "authdata" : "binary",
+  "signature" : "binary",
 }</code></pre>
 
 |_. Field |_. Description |
 | mastertoken | previously established master token |
-| authdata | Base64-encoded encrypted entity authentication data |
-| signature | Base64-encoded verification data of the encrypted entity authentication data |
+| authdata | encrypted entity authentication data |
+| signature | verification data of the encrypted entity authentication data |
 
 h4. Master Token
 

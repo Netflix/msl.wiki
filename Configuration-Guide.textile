@@ -8,6 +8,6 @@ An application must configure its MSL stack to support the following operations:
 * [[Key exchange|Key Exchange (Configuration)]].
 * [[Token issuance (if applicable) and protection|Token Issuance & Protection]].
 
-JSON objects are defined using [[JSON Type Notation]].
+An application must choose the security properties required by each type of message it sends, and enforce the security properties it requires from each type of message it receives.
 
 This guide includes some common [[client and server configurations|Configurations]].

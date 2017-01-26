@@ -9,12 +9,12 @@ h3. Key Request Data
 <pre><code>keydata = {
   "#mandatory" : [ "parametersid", "publickey" ],
   "parametersid" : "string",
-  "publickey" : "base64"
+  "publickey" : "binary"
 }</code></pre>
 
 |_. Field |_. Description |
 | parametersid | Diffie-Hellman parameters identifier |
-| publickey | Base64-encoded Diffie-Hellman public key |
+| publickey | Diffie-Hellman public key |
 
 h4. Parameters ID
 
@@ -29,8 +29,12 @@ h3. Key Response Data
 <pre><code>keydata = {
   "#mandatory" : [ "parametersid", "publickey" ],
   "parametersid" : "string",
-  "publickey" : "base64"
+  "publickey" : "binary"
 }</code></pre>
+
+|_. Field |_. Description |
+| parametersid | Diffie-Hellman parameters identifier |
+| publickey | Diffie-Hellman public key |
 
 h4. Parameters ID
 
