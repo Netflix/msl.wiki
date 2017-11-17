@@ -174,12 +174,14 @@ h4. Message Capabilities
 
 <pre><code>capabilities = {
   "compressionalgos" : [ enum(GZIP|LZW) ],
-  "languages" : [ "string" ]
+  "languages" : [ "string" ],
+  "encoderformats" : [ "string" ],
 }</code></pre>
 
 |_. Field |_. Description |
 | compressionalgos | supported compression algorithms |
 | languages | preferred languages |
+| encoderformats | preferred MSL encoder formats |
 
 h5. Compression Algorithms
 
@@ -188,6 +190,10 @@ The compression algorithms may be taken into consideration by the receiving enti
 h5. Languages
 
 The preferred languages are identified by BCP-47 language codes and listed in descending order of preference. The languages may be taken into consideration when constructing user-consumable error messages for inclusion in error messages.
+
+h5. Encoder Formats
+
+The preferred MSL encoder formats listed in descending order of preference. The encoder formats should be honored when responding to a message.
 
 h2. Payload Chunks
 
