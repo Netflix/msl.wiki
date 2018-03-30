@@ -4,8 +4,6 @@ h3. Sending
 
 The local entity's MSL stack must perform the following in order when sending a message.
 
-If the remote entity identity is known and the message header will be encrypted, the message recipient should be set to the remote entity identity.
-
 h4. 1. Message Authentication
 
 If the local entity has a master token the master token should be used in preference over entity authentication data unless stated otherwise.
@@ -113,22 +111,17 @@ h4. 9. Sender Verification
 
 A message must be rejected under any of the following conditions:
 * The message is using entity authentication, the local entity knows its entity identity, and the remote entity identity is equal to the local entity identity.
-* The message is using master token authentication, the local entity knows its entity identity, and the header sender value is equal to the local entity identity.
-* The message is using master token authentication with a master token issued by the local entity and the header sender value is not equal to the master token identity.
+* The remote entity identity was specified and is not equal to the message sender's entity identity.
 
-h4. 10. Recipient Verification
-
-If the local entity knows its entity identity, a message must be rejected if it specifies a recipient entity identity that is not equal to the local entity identity.
-
-h4. 11. Token Management
+h4. 10. Token Management
 
 After a message is verified and authenticated any new and updated master token, user ID token, and service tokens should be included, and deleted service tokens not included, in future messages.
 
-h4. 12. Payload Chunks
+h4. 11. Payload Chunks
 
 Each message payload chunk must be independently verified and authenticated. As with the header, the signature must be verified prior to performing decryption. Malformed payloads and payloads with an incorrect message ID or sequence number must be skipped and discarded.
 
-h4. 13. Handshake Messages
+h4. 12. Handshake Messages
 
 If a message with the handshake flag set is received then the MSL stack must automatically send a handshake response.
 
@@ -136,19 +129,17 @@ When participating in a trusted services network no further messages are expecte
 
 When participating in a peer-to-peer network the handshake response may contain key request data from the local entity in which case the next message from the remote entity cannot be received independently. The MSL stack should attempt to receive another message which may or may not contain key response data and peer authentication tokens. If another message is received the MSL stack must deliver it to the application.
 
-h4. 14. Non-Handshake Messages
+h4. 13. Non-Handshake Messages
 
 If a message without the handshake flag set is received then the MSL stack must deliver it to the application. 
 
-h4. 15. Error Handling
+h4. 14. Error Handling
 
 If an error occurs while processing a received message the MSL stack must automatically send an error message to the remote entity. The MSL stack must then deliver the error to the local entity application. Any unconsumed message payloads must be discarded.
 
 h3. Responding
 
 The local entity's MSL stack must perform the following in order when responding to a received message.
- 
-If the response message header will be encrypted, the message recipient should be set to the received message's entity identity.
 
 h4. 1. Master Token
 

@@ -38,8 +38,6 @@ h4. Header Data
 
 <pre><code>headerdata = {
   "#mandatory" : [ "messageid", "renewable", "handshake" ],
-  "sender" : "string",
-  "recipient" : "string",
   "messageid" : "int64(0,2^53^)",
   "nonreplayableid" : "int64(0,2^53^)",
   "renewable" : "boolean",
@@ -65,27 +63,11 @@ h4. Header Data
 | peermastertoken | peer master token ([[mastertoken|Entity Authentication#master-token-representation]]) |
 | peerservicetokens | peer service tokens ([[servicetoken|Service Tokens#service-token-representation]]) |
 | peeruseridtoken | peer user ID token ([[useridtoken|User Authentication#user-id-token-representation]]) |
-| recipient | intended recipient's entity identity |
 | renewable | master token and user ID token renewable |
-| sender | sender's entity identity |
 | servicetokens | service tokens ([[servicetoken|Service Tokens#service-token-representation]]) |
 | timestamp | creation time in seconds since the epoch |
 | userauthdata | user authentication data ([[userauthdata|User Authentication#user-authentication-data-representation]]) |
 | useridtoken | user ID token ([[useridtoken|User Authentication#user-id-token-representation]]) |
-
-h5. Sender
-
-The sender's entity identity definitively identifies the sending entity. This value is only included if the MSL header includes a master token instead of entity authentication data.
-
-Once a master token has been issued, all entities participating in a trusted services network will use the master token for secure communication and therefore all messages will appear to be from the master token entity. It would be possible to replay or forward a message from one entity back to itself or to another entity that is not the intended recipient. To prevent this, the message must be rejected if any of the following conditions are met:
-* If the entity authentication data identity is equal to the receiving entity identity.
-* If the receiving entity is the issuer of the master token and the sender value is not equal to the master token identity.
-
-h5. Recipient
- 
-The entity identity of the message's intended recipient. This value is only included if the sender knows the recipient's identity and the header data will be encrypted.
- 
-The message must be rejected by the receiving entity if a recipient is specified and it is not equal to the receiving entity identity.
 
 h5. Timestamp
 

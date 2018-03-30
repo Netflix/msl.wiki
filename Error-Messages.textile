@@ -22,7 +22,6 @@ h4. Error Data
 
 <pre><code>errordata = {
   "#mandatory" : [ "messageid", "errorcode" ],
-  "recipient" : "string",
   "timestamp" : "int64(0,2^53^)",
   "messageid" : "int64(0,2^53^)",
   "errorcode" : "int32(0,-)",
@@ -36,15 +35,8 @@ h4. Error Data
 | errormsg | developer-consumable error message |
 | internalcode | service-specific error code |
 | messageid | message ID |
-| recipient | intended recipient's entity identity |
 | timestamp | creation time in seconds since the epoch |
 | usermsg | user-consumable error message |
-
-h5. Recipient
- 
-The entity identity of the message's intended recipient. This value is only included if the sender knows the recipient's identity and the error data will be encrypted.
- 
-The message must be rejected by the receiving entity if a recipient is specified and it is not equal to the receiving entity identity.
 
 h5. Timestamp
 
