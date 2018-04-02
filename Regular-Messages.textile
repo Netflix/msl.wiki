@@ -110,8 +110,8 @@ If a message is received in response to another message, the received message mu
 h4. 9. Sender Verification
 
 A message must be rejected under any of the following conditions:
-* The message is using entity authentication, the local entity knows its entity identity, and the remote entity identity is equal to the local entity identity.
-* The remote entity identity was specified and is not equal to the message sender's entity identity.
+* The remote entity identity was specified, the received message is using entity authentication data, and the message sender's entity identity is not equal to the specified remote entity identity.
+* In peer-to-peer mode only, the remote entity identity was specified and is not equal to the message sender's entity identity.
 
 h4. 10. Token Management
 
