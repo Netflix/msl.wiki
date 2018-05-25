@@ -60,6 +60,7 @@
 *** [[User ID Token|User ID Token User Authentication]]
 ** [[Key Exchange|Key Exchange (Configuration)]]
 *** [[Asymmetric Wrapped|Asymmetric Wrapped Key Exchange]]
+*** [[Symmetric Wrapped|Symmetric Wrapped Key Exchange]]
 *** [[JSON Web Encryption Key Ladder|JSON Web Encryption Key Ladder Key Exchange]]
 *** [[JSON Web Key Key Ladder|JSON Web Key Key Ladder Key Exchange]]
 *** [[Diffie-Hellman|Diffie-Hellman Key Exchange]]
