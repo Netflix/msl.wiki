@@ -1,0 +1,35 @@
+Symmetric wrapped key exchange uses a pre-shared symmetric key for key exchange. The wrapping algorithm is predefined and associated with the wrapping key.
+
+This scheme is identified by the string @SYMMETRIC_WRAPPED@.
+
+h3. Key Request Data
+
+<pre><code>keydata = {
+  "#mandatory" : [ "keyid" ],
+  "keyid" : "string"
+}</code></pre>
+
+|_. Field |_. Description |
+| keyid | key ID |
+
+h4. Key ID
+
+The key ID identifies the symmetric key that will be used to wrap the session keys.
+
+h3. Key Response Data
+
+<pre><code>keydata = {
+  "#mandatory" : [ "keyid", "encryptionkey", "hmackey" ],
+  "keyid" : "string",
+  "encryptionkey" : "binary",
+  "hmackey" : "binary"
+}</code></pre>
+
+|_. Field |_. Description |
+| keyid | key ID |
+| encryptionkey | wrapped encryption key |
+| hmackey | wrapped HMAC key |
+
+h4. Key ID
+
+The key ID identifies the symmetric key that will be used to unwrap the session keys.
