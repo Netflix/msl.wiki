@@ -43,6 +43,7 @@ h4. Header Data
   "renewable" : "boolean",
   "handshake" : "boolean",
   "capabilities" : capabilities,
+  "timestamp" : "int64(0,2^53^)",
   "keyrequestdata" : [ keyrequestdata ],
   "keyresponsedata" : keyresponsedata,
   "userauthdata" : userauthdata,
