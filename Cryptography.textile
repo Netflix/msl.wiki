@@ -32,7 +32,7 @@ h3. Version 1
 |_. Field |_. Description |
 | ciphertext | encrypted data |
 | iv | initialization vector |
-| keyed | encryption key ID |
+| keyid | encryption key ID |
 | sha256 | SHA-256 hash of the encryption envelope |
 
 h4. Key ID & SHA-256
