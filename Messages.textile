@@ -139,9 +139,11 @@ When creating a message all applicable service tokens will be included by defaul
 * All service tokens that are bound to the master token used by the message and are not bound to a user ID token.
 * All service tokens that are bound to both the master token and user ID token used by the message.
 
+A service token is uniquely identified by the combination of name, whether or not it is bound to a master token, and whether or not it is bound to a user ID token. Therefore a message may include up to three service tokens with the same name as long as each service token is bound to the master token and to the user ID token differently from the others.
+
 The application is free to exclude individual service tokens by name, add new service tokens, or specify tokens for deletion prior to sending the message. Note that excluding a service token from a message is different than deleting one.
 
-If a service would like the master token entity to delete a service token it sends a new service token with the same name but the empty string as token data. The master token entity may then remove any instances of the service token from its local state and should not include the service token on any messages it creates.
+If a service would like the master token entity to delete a service token it sends a new service token with the same name, also bound to the master token and user ID token in the same way, but with zero-length token data. The master token entity may then remove any instances of the service token from its local state and should not include the service token on any messages it creates.
 
 In a trusted services network, all services are implicitly trusted. Contrariwise all clients are implicitly untrusted and the server application must be able to deal with missing service tokens.
 

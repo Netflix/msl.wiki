@@ -48,6 +48,8 @@ The MSL stack shall include all service tokens applicable to a message:
 * If a master token is included, all master token-bound service tokens bound to that master token.
 * If a user ID token is included, all user ID token-bound service tokens bound to that user ID token.
 
+Note that this may result in up to three service tokens of the same name being included, if each service token with the same name is bound to the master token and user ID token differently.
+
 The application may choose to add, exclude, or request the deletion of service tokens by the remote entity before the message is sent. This applies to both handshake and non-handshake messages. New and updated service tokens should be included, and deleted service tokens not included, in future messages as soon as the application finishes manipulating the service tokens for the message.
 
 h3. Receiving
